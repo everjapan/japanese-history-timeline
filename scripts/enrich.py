@@ -4,6 +4,7 @@ import json,re,hashlib,os
 from pathlib import Path
 import fugashi
 from pykakasi import kakasi
+from numeric_furigana import number_spans
 ROOT=Path(__file__).resolve().parents[1]
 TAGGER=fugashi.Tagger();KAKASI=kakasi()
 KANJI=re.compile(r'[一-龯々〆〇]')
@@ -63,7 +64,7 @@ def prepare(article):
  words={k:hira(v) for k,v in {**COMMON,**SHARED,**article['readings']}.items()}
  # Article-specific proper names take precedence over generic dictionary analyses.
  pattern=re.compile('|'.join(re.escape(w) for w in sorted(words,key=len,reverse=True)) + '|'+NUMERIC_PATTERN)
- def annotate(text):
+ def annotate_words(text):
   parts=[];offset=0
   boundaries={0};cursor=0
   for token in TAGGER(text):
@@ -80,6 +81,36 @@ def prepare(article):
   parts.append(annotate_plain(text[offset:]))
   result=''.join(parts)
   if RUBY.sub(lambda m:m[1],result)!=text:raise ValueError(f'Ruby changed original: {text}')
+  return result
+ def annotate(text):
+  annotated=annotate_words(text)
+  spans=number_spans(text,TAGGER(text))
+  if not spans:return annotated
+  # Preserve reviewed readings outside number spans, including names such as 百済.
+  result=[];cursor=0;offset=0
+  for match in RUBY.finditer(annotated):
+   gap=annotated[cursor:match.start()];result.append(gap);offset+=len(gap)
+   surface=match[1];end=offset+len(surface)
+   overlap=[(max(start,offset)-offset,min(stop,end)-offset) for start,stop in spans if start<end and stop>offset]
+   if not overlap:result.append(match[0])
+   else:
+    # Keep contextual readings when a reviewed compound is split at its number.
+    contexts={'前九年の役':{'前':'ぜん','役':'えき'},'後三年の役':{'後':'ご','役':'えき'},
+              '大和三山':{'山':'ざん'},'藤原四子':{'子':'し'},'藤原四家':{'家':'け'},
+              '陸奥六郡':{'陸奥':'むつ'},'次長':{'長':'ちょう'}}
+    context=contexts.get(surface,{})
+    def remainder(s):
+     value=annotate_words(s)
+     if context:value=RUBY.sub(lambda m:f'[{m[1]}|{context.get(m[1],m[2])}]',value)
+     return value
+    position=0
+    for start,stop in overlap:
+     result.extend((remainder(surface[position:start]),surface[start:stop]));position=stop
+    result.append(remainder(surface[position:]))
+   offset=end;cursor=match.end()
+  result.append(annotated[cursor:])
+  result=''.join(result)
+  if RUBY.sub(lambda m:m[1],result)!=text:raise ValueError(f'Numeric ruby changed original: {text}')
   return result
  article['furigana_title']=annotate(article['title'])
  if article.get('subtitle'):article['furigana_subtitle']=annotate(article['subtitle'])

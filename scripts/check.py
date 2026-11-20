@@ -5,6 +5,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
+from numeric_furigana import NUMBER_EXPRESSION
 ROOT=Path(__file__).resolve().parents[1]
 RUBY=re.compile(r'\[([^\[\]|]+)\|([^\[\]|]+)\]')
 errors=[]
@@ -12,7 +13,8 @@ def check(condition,message):
  if not condition:errors.append(message)
 def ruby_check(annotated,original,label):
  check(RUBY.sub(lambda m:m[1],annotated)==original,'Ruby changed source: '+label)
- check(not re.search(r'[一-龯]',RUBY.sub('',annotated)),'Unannotated kanji: '+label)
+ check(not re.search(r'[一-龯]',NUMBER_EXPRESSION.sub('',RUBY.sub('',annotated))),'Unannotated kanji: '+label)
+ for m in RUBY.finditer(annotated):check(not re.search(r'\d',m[1]),'Numeric furigana: '+label+' '+m[0])
  for m in RUBY.finditer(annotated):check(bool(re.fullmatch(r'[ぁ-ゖーゔ・ ]+',m[2])),'Unexpected ruby reading: '+label+' '+m[0])
 articles=[]
 for path in sorted((ROOT/'texts').glob('*.json')):
