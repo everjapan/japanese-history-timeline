@@ -10,7 +10,8 @@ function setup(file,script){
  const dialog=document.getElementById('reader');if(dialog){Object.defineProperty(dialog,'open',{get(){return this.hasAttribute('open');}});dialog.showModal=()=>dialog.setAttribute('open','');dialog.close=()=>dialog.removeAttribute('open');}
  window.HTMLElement.prototype.scrollIntoView=()=>{};
  window.HTMLElement.prototype.getBoundingClientRect=()=>({width:1420,height:798.75,left:0,top:0,right:1420,bottom:798.75});
- const context=vm.createContext({window,document,location,history,console});vm.runInContext(fs.readFileSync(root+'/data.js','utf8'),context);vm.runInContext(fs.readFileSync(root+'/'+script,'utf8'),context);
+ const notes=new Map();window.localStorage={getItem:key=>notes.get(key)||null,setItem:(key,value)=>notes.set(key,value),removeItem:key=>notes.delete(key)};
+ const context=vm.createContext({window,document,location,history,console});vm.runInContext(fs.readFileSync(root+'/data.js','utf8'),context);if(script==='recording.js')vm.runInContext(fs.readFileSync(root+'/annotations.js','utf8'),context);vm.runInContext(fs.readFileSync(root+'/'+script,'utf8'),context);
  const $=id=>document.getElementById(id),click=el=>el.dispatchEvent(new window.Event('click',{bubbles:true}));
  return {window,document,location,$,click,events:window.HISTORY_EVENTS};
 }
@@ -37,5 +38,13 @@ for(const e of r.events){
 }
 r.click(r.$('recording-zh'));assert.ok(r.$('video-canvas').classList.contains('hide-zh'));assert.ok(!r.$('video-canvas').classList.contains('hide-kana'));r.click(r.$('recording-kana'));assert.ok(r.$('video-canvas').classList.contains('hide-kana'));
 r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true});key.key='ArrowRight';r.document.dispatchEvent(key);assert.ok(r.location.hash.endsWith('/2'));
+r.click(r.$('recording-annotations'));
+const layer=r.$('annotation-layer');layer.getBoundingClientRect=()=>({width:960,height:540,left:100,top:80});
+for(const [type,x] of [['pointerdown',200],['pointermove',300],['pointerup',400]]){const event=new r.window.Event(type,{bubbles:true,cancelable:true});Object.assign(event,{pointerId:1,pointerType:'pen',button:0,isPrimary:true,clientX:x,clientY:180});layer.dispatchEvent(event);}
+assert.equal(r.$('annotation-ink').children.length,1,'recording page supports writing on the actual slide');
+r.click(r.$('annotation-next'));assert.ok(r.location.hash.endsWith('/3'));assert.equal(r.$('annotation-ink').children.length,0);
+r.click(r.$('annotation-previous'));assert.ok(r.location.hash.endsWith('/2'));assert.equal(r.$('annotation-ink').children.length,1,'fullscreen toolbar navigation restores ink');
+r.click(r.$('recording-kana'));r.click(r.$('recording-zh'));assert.equal(r.$('annotation-ink').children.length,1,'language toggles preserve annotations');
+r.click(r.$('recording-annotations'));assert.equal(r.$('annotation-tools').hidden,true);assert.equal(r.$('annotation-ink').children.length,1);
 for(const x of [m,r]){const ids=[...x.document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(ids.length,new Set(ids).size);}
 console.log(`PASS: catalogue, pagination, chapter/topic filters, search, all ${m.events.length} readers, audio controls, independent language switches and ${totalSlides} aligned recording slides.`);

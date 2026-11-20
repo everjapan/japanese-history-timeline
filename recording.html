@@ -9,12 +9,13 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="recording.css">
   <script src="data.js" defer></script>
+  <script src="annotations.js" defer></script>
   <script src="recording.js" defer></script>
 </head>
 <body class="recording-page">
   <header class="recording-header"><a href="index.html">← 返回阅读页</a><div><h1>日文朗读 · 视频排版</h1><p>日文为主，中文辅助。按你的朗读节奏翻页。</p></div><span class="recording-size">16:9 · 1920 × 1080</span></header>
   <main class="recording-workspace">
-    <div class="recording-controls" aria-label="录屏控制"><label>本期内容 <select id="recording-event"></select></label><div class="recording-options"><button type="button" id="recording-kana" aria-pressed="true">假名注音</button><button type="button" id="recording-zh" aria-pressed="true">辅助中文</button><button type="button" id="recording-fullscreen" class="recording-fullscreen">进入全屏 ↗</button></div></div>
+    <div class="recording-controls" aria-label="录屏控制"><label>本期内容 <select id="recording-event"></select></label><div class="recording-options"><button type="button" id="recording-kana" aria-pressed="true">假名注音</button><button type="button" id="recording-zh" aria-pressed="true">辅助中文</button><button type="button" id="recording-annotations" aria-pressed="false">手写批注 P</button><button type="button" id="recording-fullscreen" class="recording-fullscreen">进入全屏 ↗</button></div></div>
     <div class="video-stage" id="video-stage" tabindex="0" aria-label="视频画面，使用左右方向键翻页">
       <div class="video-canvas" id="video-canvas">
         <div class="video-brand"><span class="video-seal" lang="ja">日</span> EVERJAPAN <span>读历史 · 学日语</span></div><div class="video-series">日本史年表 <span id="video-chapter">古代・平安</span></div>
@@ -27,10 +28,37 @@
           </section>
         </div>
         <footer class="video-footer"><span id="video-source"></span><div class="video-progress"><span id="video-progress"></span></div><span class="video-page" id="video-page"></span></footer>
+        <svg id="annotation-layer" class="annotation-layer" viewBox="0 0 1920 1080" aria-label="本页手写批注"><g id="annotation-ink"></g></svg>
+      </div>
+      <div class="annotation-dock" id="annotation-dock" role="group" aria-label="手写批注工具">
+        <button type="button" id="annotation-toggle" aria-pressed="false" aria-expanded="false" aria-controls="annotation-tools" title="手写批注（P）">✎ 批注 <kbd>P</kbd></button>
+        <div class="annotation-tools" id="annotation-tools" hidden>
+          <div class="annotation-tools-row">
+            <div class="annotation-tool-group" role="group" aria-label="笔和橡皮擦">
+              <button type="button" id="annotation-pen" aria-pressed="true" title="画笔（B）">画笔</button>
+              <button type="button" id="annotation-eraser" aria-pressed="false" title="橡皮擦：擦除整笔（E）">橡皮</button>
+            </div>
+            <div class="annotation-colors" role="group" aria-label="画笔颜色">
+              <button type="button" data-ink="#bd463c" style="--ink-color:#bd463c" aria-label="红色" aria-pressed="true"></button>
+              <button type="button" data-ink="#336ca3" style="--ink-color:#336ca3" aria-label="蓝色" aria-pressed="false"></button>
+              <button type="button" data-ink="#397452" style="--ink-color:#397452" aria-label="绿色" aria-pressed="false"></button>
+              <button type="button" data-ink="#293d34" style="--ink-color:#293d34" aria-label="墨色" aria-pressed="false"></button>
+            </div>
+            <label class="annotation-size">粗细 <select id="annotation-size"><option value="3">细</option><option value="5" selected>中</option><option value="9">粗</option></select></label>
+            <div class="annotation-tool-group" role="group" aria-label="修改批注">
+              <button type="button" id="annotation-undo" title="撤销（⌘/Ctrl Z）" disabled>撤销</button>
+              <button type="button" id="annotation-redo" title="重做（⌘/Ctrl Shift Z）" disabled>重做</button>
+              <button type="button" id="annotation-clear" title="清空本页，可以撤销" disabled>清空本页</button>
+            </div>
+            <button type="button" id="annotation-hide" title="隐藏工具栏（H）；再按 H 恢复">隐藏 H</button>
+          </div>
+          <div class="annotation-tools-footer"><span id="annotation-status" role="status" aria-live="polite">批注自动保存在此浏览器</span><div><button type="button" id="annotation-previous" aria-label="上一页">←</button><span id="annotation-page"></span><button type="button" id="annotation-next" aria-label="下一页">→</button></div></div>
+        </div>
       </div>
     </div>
     <div class="recording-navigation"><button type="button" id="slide-previous">← 上一页</button><label>跳转 <select id="slide-select"></select></label><span id="slide-status" role="status" aria-live="polite"></span><button type="button" id="slide-next">下一页 →</button></div>
-    <p class="recording-help"><kbd>←</kbd><kbd>→</kbd> 翻页 <span>·</span> <kbd>C</kbd> 中文开关 <span>·</span> <kbd>J</kbd> 假名开关 <span>·</span> <kbd>F</kbd> 全屏 <span>·</span> <kbd>Esc</kbd> 退出全屏。全屏只显示视频画面，控制按钮不进入画面。</p>
+    <p class="recording-help"><kbd>←</kbd><kbd>→</kbd> 翻页 <span>·</span> <kbd>C</kbd> 中文 <span>·</span> <kbd>J</kbd> 假名 <span>·</span> <kbd>F</kbd> 全屏 <span>·</span> <kbd>P</kbd> 批注 <span>·</span> <kbd>B</kbd> 画笔 / <kbd>E</kbd> 橡皮 <span>·</span> <kbd>H</kbd> 隐藏 / 恢复工具栏 <span>·</span> <kbd>Esc</kbd> 退出全屏。</p>
+    <p class="recording-help annotation-help">支持鼠标、触控笔。Apple Pencil 可在 iPad 上书写，或通过「随航」操作 Mac 浏览器。批注逐页保存在当前浏览器，清除浏览器数据后会丢失。</p>
     <p class="recording-notice" id="recording-notice" role="status" aria-live="polite"></p>
     <noscript><p>请启用 JavaScript 后预览逐句朗读排版。</p></noscript>
   </main>

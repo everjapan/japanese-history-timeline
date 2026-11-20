@@ -1,6 +1,6 @@
 {
   "name": "japanese-history-timeline",
   "private": true,
-  "scripts": {"test": "node tests/ui.cjs"},
+  "scripts": {"test": "node tests/ui.cjs && node tests/annotations.cjs"},
   "devDependencies": {"linkedom": "0.18.15"}
 }

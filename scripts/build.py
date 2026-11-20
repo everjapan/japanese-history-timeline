@@ -76,7 +76,7 @@ def main(skip_enrich=False,export=None):
   if dest==ROOT or ROOT not in dest.parents:raise ValueError('Export must be a child directory of the repository')
   if dest.exists():shutil.rmtree(dest)
   dest.mkdir()
-  for name in ['index.html','styles.css','app.js','data.js','reading.js','recording.html','recording.css','recording.js','catalog.json','CONTENTS.md','.nojekyll']:
+  for name in ['index.html','styles.css','app.js','data.js','reading.js','recording.html','recording.css','recording.js','annotations.js','catalog.json','CONTENTS.md','.nojekyll']:
    shutil.copy2(ROOT/name,dest/name)
   for name in ['assets','articles','translations','readings','audio']:
    shutil.copytree(ROOT/name,dest/name,ignore=shutil.ignore_patterns('*.tmp','*.json') if name=='audio' else None)

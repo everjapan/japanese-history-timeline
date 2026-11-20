@@ -8,6 +8,10 @@
   let currentEvent;
   let slides = [];
   let currentIndex = 0;
+  const annotations = window.createHistoryAnnotations({
+    previous: () => moveSlide(currentIndex - 1),
+    next: () => moveSlide(currentIndex + 1),
+  });
 
   function makeSlides(event) {
     const pages = [{ kind: "opening", label: "片头 · 标题" }];
@@ -54,6 +58,8 @@
     $("slide-status").textContent = `${currentIndex + 1} / ${slides.length}`;
     $("video-page").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     $("video-progress").style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+    const identity = slide.kind === "reading" ? plain(slide.ja) : [currentEvent.titlePlain, currentEvent.subtitle, currentEvent.description].map(text => plain(text || "")).join("\n");
+    annotations.setPage(`${currentEvent.id}/${slide.kind}/${currentIndex}`, identity, currentIndex, slides.length);
     document.title = `${currentEvent.titleZh} · ${currentIndex + 1}/${slides.length} · 视频排版`;
   }
 
