@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <meta name="description" content="跟着《萌えて覚える社会の常識 日本史年表》读历史、学日语。全书正文、假名注音、日中对照、日语朗读与视频录制排版。">
+  <title>日本史年表 · 读历史，学日语 | EverJapan</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">跳到事件目录</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://everjapan.com/" aria-label="EverJapan 主页"><span class="brand-seal" lang="ja">日</span><span>EVERJAPAN<span class="brand-subtitle">日系生活家</span></span></a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#catalog" class="nav-current">事件目录</a>
+        <a href="recording.html">视频录制</a>
+        <a href="#about">关于本书</a>
+        <a href="https://everjapan.com/learn-japanese-through-history/" class="other-reading">更多日语阅读 <span aria-hidden="true">↗</span></a>
+      </nav>
+      <span class="demo-tag">日本史 <span>日中对照</span></span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="breadcrumb"><a href="https://everjapan.com/reading/">阅读</a><span>/</span>历史与文化<span>/</span><span>日本史年表</span></div>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-line"></span> 日本史を読む · 读历史，学日语</p>
+        <h1 id="hero-heading">沿着时间，<br>读进<span class="title-accent">日本史</span>。</h1>
+        <p class="hero-description">一个年代，一段故事，一点新的日语。<br>翻开《日本史年表》，让历史不止于记住年份。</p>
+        <div class="hero-actions"><button type="button" class="button button-primary" id="start-reading">从第一篇读起 <span aria-hidden="true">↗</span></button><a class="text-link" href="#catalog">浏览年表 <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-meta"><span><b>111</b> 篇阅读</span><span>假名注音</span><span>日中对照</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle" aria-hidden="true"></div>
+        <span class="art-vertical" lang="ja" aria-hidden="true">知るって、ちょっと楽しい。</span>
+        <div class="book"><img src="assets/cover.webp" alt="《萌えて覚える社会の常識 日本史年表》原书封面" width="820" height="1200" fetchpriority="high"></div>
+        <div class="book-note"><span class="note-star" aria-hidden="true">✳</span><span>保留原书插画<br><b>把历史，读得有画面。</b></span></div>
+        <span class="art-caption">萌えて覚える社会の常識<br><b>日本史年表</b> / 日本史愛好倶楽部</span>
+      </div>
+    </section>
+
+    <div class="reading-features" aria-label="阅读功能"><span><span class="feature-icon" aria-hidden="true">あ</span>遇见生词，也能往下读 <b>假名注音</b></span><span><span class="feature-icon" aria-hidden="true">文</span>读懂日语，也读懂故事 <b>中文对照</b></span><span><span class="feature-icon feature-book" aria-hidden="true">▥</span>把故事，读给更多人听 <a href="recording.html">视频排版 ↗</a></span></div>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+      <div class="section-heading"><div><p class="eyebrow">THE TIMELINE</p><h2 id="catalog-heading">让故事，回到时间里。</h2></div><p>从古代读到近现代 <span aria-hidden="true">↙</span></p></div>
+      <div class="catalog-layout">
+        <aside class="chapter-panel" aria-label="章节信息">
+          <span class="chapter-number">阅读目录 <span>CONTENTS</span></span>
+          <h3 lang="ja">日本史年表</h3><p>循着年代，慢慢读。</p><div class="chapter-rule"></div>
+          <nav id="chapter-events" class="chapter-navigation" aria-label="按章节筛选"></nav>
+          <p class="chapter-footnote">91 篇主文 · 3 篇专栏<br>17 篇近现代短文</p>
+        </aside>
+        <div class="event-column">
+          <div class="catalog-tools"><label class="theme-filter">主题 <select id="category"><option value="all">全部主题</option><option value="politics">政治与王权</option><option value="war">战争与变革</option><option value="culture">文化与信仰</option><option value="diplomacy">外交与交流</option><option value="society">社会与生活</option></select></label><label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="搜索事件、年份、人物…" aria-label="搜索事件、年份或人物"></label></div>
+          <p class="result-status" id="result-status" role="status" aria-live="polite">111 篇阅读 · 按原书顺序</p>
+          <details id="appendix-intro" class="appendix-intro" hidden><summary>附录导言 · 大正与昭和</summary><p lang="ja" id="appendix-intro-ja"></p><p id="appendix-intro-zh"></p></details><div id="event-list" class="event-list"></div>
+          <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><h3>还没有找到这个故事</h3><p>试试「女王」「538」，或清除当前筛选。</p><button class="text-link" type="button" id="reset-search">查看全部事件 →</button></div>
+          <noscript><p>此页面需要启用 JavaScript 才能切换阅读内容。也可以直接阅读<a href="translations/012-邪馬台国.md">邪马台国的日中对照文稿</a>。</p></noscript>
+          <nav id="catalog-pagination" class="catalog-pagination" aria-label="目录分页"></nav>
+          <div class="catalog-end"><span></span><p>先读一小段，也是在向历史走近一步。</p><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-book" id="about" aria-labelledby="about-heading"><div><p class="eyebrow">ABOUT THIS BOOK</p><h2 id="about-heading">从一本书，开始一段阅读。</h2></div><div><p>《萌えて覚える社会の常識 日本史年表》以年代串起历史事件，用角色插画为记忆留下线索。这个阅读页保留原书的趣味，也为日语学习增加一点帮助。</p><p class="about-note">收录原书 91 篇主文、3 篇文学专栏及 17 篇近现代附录短文。提供正文、中文翻译、假名和日语朗读，不展示整页扫描。正文年代与表述沿用原书，存在疑点之处另列整理说明。<br>原书：日本史愛好倶楽部 著，PHP研究所，2009 年。ISBN 978-4-569-77299-8。</p></div></section>
+    <footer class="site-footer"><a href="https://everjapan.com/">EVERJAPAN <span>日系生活家</span></a><span>一边读日语，一边看见更大的世界。</span><a href="#">回到顶部 ↑</a></footer>
+  </main>
+
+  <dialog id="reader" aria-labelledby="reader-title">
+    <div class="reader-topbar"><span>日本史年表 <span class="reader-topbar-sub">/ 日中对照阅读</span></span><button type="button" class="close-reader" id="close-reader" aria-label="关闭阅读窗口">关闭 <span aria-hidden="true">×</span></button></div>
+    <div class="reader-scroll" id="reader-scroll">
+      <div class="reader-heading"><div><p class="eyebrow" id="reader-meta"></p><h2 id="reader-title" lang="ja"></h2><p class="reader-subtitle" id="reader-subtitle" lang="ja"></p><p class="reader-title-zh translation" id="reader-title-zh"></p></div><img id="reader-illustration" src="assets/012.webp" alt="" width="150" height="190"></div>
+      <div class="reader-toolbar"><span class="reader-view-label">日中对照</span><div class="reader-switches"><button type="button" id="toggle-kana" aria-pressed="true"><span lang="ja">あ</span> 假名</button><button type="button" id="toggle-zh" aria-pressed="true">中 译文</button></div></div>
+      <div id="text-panel"><div class="excerpt-label"><span>日文正文 · 逐段对照</span><a id="download-audio" download>↓ 日语 MP3</a></div><div class="audio-player"><audio id="reader-audio" controls preload="none" aria-label="日语朗读"></audio><label>语速 <select id="audio-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label></div><div id="reader-body-heading"></div><div id="reader-paragraphs" class="reader-paragraphs"></div><details id="reader-source-note" class="source-note"><summary>整理说明</summary><p></p></details></div>
+      <p class="recording-entry"><a id="open-permalink">独立阅读页 ↗</a> · <a id="open-recording" href="recording.html">打开此篇的视频排版 ↗</a></p>
+      <div class="reader-bottom"><a id="download-article" href="translations/012-邪馬台国.md" download>↓ 下载日中对照文稿</a><div><button type="button" id="previous-event" class="reader-pagination">← 上一篇</button><button type="button" id="next-event" class="reader-pagination">下一篇 →</button></div></div>
+    </div>
+  </dialog>
+</body>
+</html>

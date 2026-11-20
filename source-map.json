@@ -1,0 +1,1405 @@
+[
+  {
+    "stem": "012-邪馬台国",
+    "pages": [
+      12,
+      13
+    ],
+    "pdf_pages": [
+      14,
+      15
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "014-倭の五王",
+    "pages": [
+      14,
+      15
+    ],
+    "pdf_pages": [
+      16,
+      17
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "016-磐井の乱",
+    "pages": [
+      16,
+      17
+    ],
+    "pdf_pages": [
+      18,
+      19
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "018-仏教伝来",
+    "pages": [
+      18,
+      19
+    ],
+    "pdf_pages": [
+      20,
+      21
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "020-崇仏論争",
+    "pages": [
+      20,
+      21
+    ],
+    "pdf_pages": [
+      22,
+      23
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "022-憲法十七条の制定",
+    "pages": [
+      22,
+      23
+    ],
+    "pdf_pages": [
+      24,
+      25
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "024-遣隋使",
+    "pages": [
+      24,
+      25
+    ],
+    "pdf_pages": [
+      26,
+      27
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "026-大化の改新",
+    "pages": [
+      26,
+      27
+    ],
+    "pdf_pages": [
+      28,
+      29
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "028-白村江の戦い",
+    "pages": [
+      28,
+      29
+    ],
+    "pdf_pages": [
+      30,
+      31
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "030-壬申の乱",
+    "pages": [
+      30,
+      31
+    ],
+    "pdf_pages": [
+      32,
+      33
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "032-藤原京遷都",
+    "pages": [
+      32,
+      33
+    ],
+    "pdf_pages": [
+      34,
+      35
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "034-大宝律令の制定",
+    "pages": [
+      34,
+      35
+    ],
+    "pdf_pages": [
+      36,
+      37
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "036-平城京遷都",
+    "pages": [
+      36,
+      37
+    ],
+    "pdf_pages": [
+      38,
+      39
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "038-長屋王の変",
+    "pages": [
+      38,
+      39
+    ],
+    "pdf_pages": [
+      40,
+      41
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "040-大仏建立の詔",
+    "pages": [
+      40,
+      41
+    ],
+    "pdf_pages": [
+      42,
+      43
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "042-鑑真来日",
+    "pages": [
+      42,
+      43
+    ],
+    "pdf_pages": [
+      44,
+      45
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "044-恵美押勝の乱",
+    "pages": [
+      44,
+      45
+    ],
+    "pdf_pages": [
+      46,
+      47
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "046-長岡京遷都",
+    "pages": [
+      46,
+      47
+    ],
+    "pdf_pages": [
+      48,
+      49
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "048-平安京遷都",
+    "pages": [
+      48,
+      49
+    ],
+    "pdf_pages": [
+      50,
+      51
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "050-最澄と空海",
+    "pages": [
+      50,
+      51
+    ],
+    "pdf_pages": [
+      52,
+      53
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "052-薬子の変（平城太上天皇の変）",
+    "pages": [
+      52,
+      53
+    ],
+    "pdf_pages": [
+      54,
+      55
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "054-応天門の変",
+    "pages": [
+      54,
+      55
+    ],
+    "pdf_pages": [
+      56,
+      57
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "056-菅原道真の左遷",
+    "pages": [
+      56,
+      57
+    ],
+    "pdf_pages": [
+      58,
+      59
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "058-承平・天慶の乱",
+    "pages": [
+      58,
+      59
+    ],
+    "pdf_pages": [
+      60,
+      61
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "060-藤原道長の栄華",
+    "pages": [
+      60,
+      61
+    ],
+    "pdf_pages": [
+      62,
+      63
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "062-前九年の役",
+    "pages": [
+      62,
+      63
+    ],
+    "pdf_pages": [
+      64,
+      65
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "064-後三年の役",
+    "pages": [
+      64,
+      65
+    ],
+    "pdf_pages": [
+      66,
+      67
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "066-院政",
+    "pages": [
+      66,
+      67
+    ],
+    "pdf_pages": [
+      68,
+      69
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "068-保元・平治の乱",
+    "pages": [
+      68,
+      69
+    ],
+    "pdf_pages": [
+      70,
+      71
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "070-源平合戦",
+    "pages": [
+      70,
+      71
+    ],
+    "pdf_pages": [
+      72,
+      73
+    ],
+    "chapter": 0,
+    "kind": "event"
+  },
+  {
+    "stem": "072-一大国家事業『古事記』と『日本書紀』",
+    "pages": [
+      72
+    ],
+    "pdf_pages": [
+      74
+    ],
+    "chapter": 4,
+    "kind": "column"
+  },
+  {
+    "stem": "074-鎌倉幕府の成立",
+    "pages": [
+      74,
+      75
+    ],
+    "pdf_pages": [
+      76,
+      77
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "076-承久の乱",
+    "pages": [
+      76,
+      77
+    ],
+    "pdf_pages": [
+      78,
+      79
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "078-鎌倉仏教",
+    "pages": [
+      78,
+      79
+    ],
+    "pdf_pages": [
+      80,
+      81
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "080-御成敗式目",
+    "pages": [
+      80,
+      81
+    ],
+    "pdf_pages": [
+      82,
+      83
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "082-元寇",
+    "pages": [
+      82,
+      83
+    ],
+    "pdf_pages": [
+      84,
+      85
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "084-鎌倉幕府の滅亡",
+    "pages": [
+      84,
+      85
+    ],
+    "pdf_pages": [
+      86,
+      87
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "086-建武の新政",
+    "pages": [
+      86,
+      87
+    ],
+    "pdf_pages": [
+      88,
+      89
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "088-室町幕府の成立",
+    "pages": [
+      88,
+      89
+    ],
+    "pdf_pages": [
+      90,
+      91
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "090-観応の擾乱",
+    "pages": [
+      90,
+      91
+    ],
+    "pdf_pages": [
+      92,
+      93
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "092-南北朝の統一",
+    "pages": [
+      92,
+      93
+    ],
+    "pdf_pages": [
+      94,
+      95
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "094-正長の土一揆",
+    "pages": [
+      94,
+      95
+    ],
+    "pdf_pages": [
+      96,
+      97
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "096-永享の乱・嘉吉の乱",
+    "pages": [
+      96,
+      97
+    ],
+    "pdf_pages": [
+      98,
+      99
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "098-応仁の乱",
+    "pages": [
+      98,
+      99
+    ],
+    "pdf_pages": [
+      100,
+      101
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "100-加賀の一向一揆",
+    "pages": [
+      100,
+      101
+    ],
+    "pdf_pages": [
+      102,
+      103
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "102-鉄砲伝来",
+    "pages": [
+      102,
+      103
+    ],
+    "pdf_pages": [
+      104,
+      105
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "104-キリスト教の伝来",
+    "pages": [
+      104,
+      105
+    ],
+    "pdf_pages": [
+      106,
+      107
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "106-桶狭間の戦い",
+    "pages": [
+      106,
+      107
+    ],
+    "pdf_pages": [
+      108,
+      109
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "108-楽市楽座",
+    "pages": [
+      108,
+      109
+    ],
+    "pdf_pages": [
+      110,
+      111
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "110-姉川の戦い",
+    "pages": [
+      110,
+      111
+    ],
+    "pdf_pages": [
+      112,
+      113
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "112-室町幕府滅亡",
+    "pages": [
+      112,
+      113
+    ],
+    "pdf_pages": [
+      114,
+      115
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "114-長篠の戦い",
+    "pages": [
+      114,
+      115
+    ],
+    "pdf_pages": [
+      116,
+      117
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "116-本能寺の変",
+    "pages": [
+      116,
+      117
+    ],
+    "pdf_pages": [
+      118,
+      119
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "118-小牧・長久手の戦い",
+    "pages": [
+      118,
+      119
+    ],
+    "pdf_pages": [
+      120,
+      121
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "120-太閤検地・刀狩令",
+    "pages": [
+      120,
+      121
+    ],
+    "pdf_pages": [
+      122,
+      123
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "122-関ヶ原の戦い",
+    "pages": [
+      122,
+      123
+    ],
+    "pdf_pages": [
+      124,
+      125
+    ],
+    "chapter": 1,
+    "kind": "event"
+  },
+  {
+    "stem": "124-この世の無常を記した『方丈記』と『徒然草』",
+    "pages": [
+      124
+    ],
+    "pdf_pages": [
+      126
+    ],
+    "chapter": 4,
+    "kind": "column"
+  },
+  {
+    "stem": "126-徳川幕府の成立",
+    "pages": [
+      126,
+      127
+    ],
+    "pdf_pages": [
+      128,
+      129
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "128-大坂冬の陣・夏の陣",
+    "pages": [
+      128,
+      129
+    ],
+    "pdf_pages": [
+      130,
+      131
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "130-武家諸法度の制定",
+    "pages": [
+      130,
+      131
+    ],
+    "pdf_pages": [
+      132,
+      133
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "132-参勤交代",
+    "pages": [
+      132,
+      133
+    ],
+    "pdf_pages": [
+      134,
+      135
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "134-島原の乱と鎖国",
+    "pages": [
+      134,
+      135
+    ],
+    "pdf_pages": [
+      136,
+      137
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "136-由井正雪の乱",
+    "pages": [
+      136,
+      137
+    ],
+    "pdf_pages": [
+      138,
+      139
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "138-生類憐れみの令",
+    "pages": [
+      138,
+      139
+    ],
+    "pdf_pages": [
+      140,
+      141
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "140-正徳の治",
+    "pages": [
+      140,
+      141
+    ],
+    "pdf_pages": [
+      142,
+      143
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "142-享保の改革",
+    "pages": [
+      142,
+      143
+    ],
+    "pdf_pages": [
+      144,
+      145
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "144-寛政の改革",
+    "pages": [
+      144,
+      145
+    ],
+    "pdf_pages": [
+      146,
+      147
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "146-大塩平八郎の乱",
+    "pages": [
+      146,
+      147
+    ],
+    "pdf_pages": [
+      148,
+      149
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "148-天保の改革",
+    "pages": [
+      148,
+      149
+    ],
+    "pdf_pages": [
+      150,
+      151
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "150-ペリー来航",
+    "pages": [
+      150,
+      151
+    ],
+    "pdf_pages": [
+      152,
+      153
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "152-日米修好通商条約",
+    "pages": [
+      152,
+      153
+    ],
+    "pdf_pages": [
+      154,
+      155
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "154-安政の大獄",
+    "pages": [
+      154,
+      155
+    ],
+    "pdf_pages": [
+      156,
+      157
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "156-桜田門外の変",
+    "pages": [
+      156,
+      157
+    ],
+    "pdf_pages": [
+      158,
+      159
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "158-薩英戦争",
+    "pages": [
+      158,
+      159
+    ],
+    "pdf_pages": [
+      160,
+      161
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "160-禁門の変",
+    "pages": [
+      160,
+      161
+    ],
+    "pdf_pages": [
+      162,
+      163
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "162-薩長連合",
+    "pages": [
+      162,
+      163
+    ],
+    "pdf_pages": [
+      164,
+      165
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "164-大政奉還",
+    "pages": [
+      164,
+      165
+    ],
+    "pdf_pages": [
+      166,
+      167
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "166-戊辰戦争①鳥羽・伏見の戦い",
+    "pages": [
+      166,
+      167
+    ],
+    "pdf_pages": [
+      168,
+      169
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "168-戊辰戦争②箱館戦争",
+    "pages": [
+      168,
+      169
+    ],
+    "pdf_pages": [
+      170,
+      171
+    ],
+    "chapter": 2,
+    "kind": "event"
+  },
+  {
+    "stem": "170-大衆娯楽の発展『好色一代男』『東海道中膝栗毛』",
+    "pages": [
+      170
+    ],
+    "pdf_pages": [
+      172
+    ],
+    "chapter": 4,
+    "kind": "column"
+  },
+  {
+    "stem": "172-明治維新",
+    "pages": [
+      172,
+      173
+    ],
+    "pdf_pages": [
+      174,
+      175
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "174-版籍奉還",
+    "pages": [
+      174,
+      175
+    ],
+    "pdf_pages": [
+      176,
+      177
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "176-廃藩置県",
+    "pages": [
+      176,
+      177
+    ],
+    "pdf_pages": [
+      178,
+      179
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "178-岩倉使節団",
+    "pages": [
+      178,
+      179
+    ],
+    "pdf_pages": [
+      180,
+      181
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "180-自由民権運動",
+    "pages": [
+      180,
+      181
+    ],
+    "pdf_pages": [
+      182,
+      183
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "182-西南戦争",
+    "pages": [
+      182,
+      183
+    ],
+    "pdf_pages": [
+      184,
+      185
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "184-明治十四年の政変",
+    "pages": [
+      184,
+      185
+    ],
+    "pdf_pages": [
+      186,
+      187
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "186-大日本帝国憲法発布",
+    "pages": [
+      186,
+      187
+    ],
+    "pdf_pages": [
+      188,
+      189
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "188-不平等条約の改正",
+    "pages": [
+      188,
+      189
+    ],
+    "pdf_pages": [
+      190,
+      191
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "190-日清戦争",
+    "pages": [
+      190,
+      191
+    ],
+    "pdf_pages": [
+      192,
+      193
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "192-足尾銅山鉱毒事件",
+    "pages": [
+      192,
+      193
+    ],
+    "pdf_pages": [
+      194,
+      195
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "194-日英同盟",
+    "pages": [
+      194,
+      195
+    ],
+    "pdf_pages": [
+      196,
+      197
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "196-日露戦争①奉天会戦",
+    "pages": [
+      196,
+      197
+    ],
+    "pdf_pages": [
+      198,
+      199
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "198-日露戦争②日本海海戦",
+    "pages": [
+      198,
+      199
+    ],
+    "pdf_pages": [
+      200,
+      201
+    ],
+    "chapter": 3,
+    "kind": "event"
+  },
+  {
+    "stem": "200-韓国併合",
+    "pages": [
+      200
+    ],
+    "pdf_pages": [
+      202
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "200-第一次世界大戦",
+    "pages": [
+      200
+    ],
+    "pdf_pages": [
+      202
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "201-二十一カ条の要求",
+    "pages": [
+      201
+    ],
+    "pdf_pages": [
+      203
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "201-シベリア出兵",
+    "pages": [
+      201
+    ],
+    "pdf_pages": [
+      203
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "201-米騒動",
+    "pages": [
+      201
+    ],
+    "pdf_pages": [
+      203
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "202-三・一独立運動",
+    "pages": [
+      202
+    ],
+    "pdf_pages": [
+      204
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "202-ワシントン条約",
+    "pages": [
+      202
+    ],
+    "pdf_pages": [
+      204
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "202-関東大震災",
+    "pages": [
+      202
+    ],
+    "pdf_pages": [
+      204
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "203-満州事変",
+    "pages": [
+      203
+    ],
+    "pdf_pages": [
+      205
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "203-五・一五事件",
+    "pages": [
+      203
+    ],
+    "pdf_pages": [
+      205
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "203-二・二六事件",
+    "pages": [
+      203
+    ],
+    "pdf_pages": [
+      205
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "204-日中戦争",
+    "pages": [
+      204
+    ],
+    "pdf_pages": [
+      206
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "204-ノモンハン事件",
+    "pages": [
+      204
+    ],
+    "pdf_pages": [
+      206
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "204-第二次世界大戦①真珠湾攻撃",
+    "pages": [
+      204
+    ],
+    "pdf_pages": [
+      206
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "205-第二次世界大戦②ミッドウェー海戦",
+    "pages": [
+      205
+    ],
+    "pdf_pages": [
+      207
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "205-第二次世界大戦③原爆投下",
+    "pages": [
+      205
+    ],
+    "pdf_pages": [
+      207
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  },
+  {
+    "stem": "205-日本国憲法公布",
+    "pages": [
+      205
+    ],
+    "pdf_pages": [
+      207
+    ],
+    "chapter": 5,
+    "kind": "appendix"
+  }
+]
