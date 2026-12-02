@@ -22,6 +22,7 @@ for path in sorted((ROOT/'texts').glob('*.json')):
   a=json.loads(path.read_text());articles.append(a);stem=a['stem']
   check(path.stem==stem,'Stem mismatch: '+str(path))
   check(stem.startswith(f'{a["pages"][0]:03}-'),'Printed-page stem mismatch: '+stem)
+  for page in a['pages']:check((ROOT/'assets/book-pages'/f'{page:03}.webp').is_file(),'Missing source page: '+stem+f' p.{page}')
   check(a['pdf_pages']==[p+2 for p in a['pages']],'PDF page mapping: '+stem)
   for field in ['title','title_zh','year_label','description','image','audio','furigana_title']:check(bool(a.get(field)),'Missing '+field+': '+stem)
   ruby_check(a['furigana_title'],a['title'],stem+' title')

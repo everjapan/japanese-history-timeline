@@ -3,3 +3,4 @@ mutagen>=1.47,<2
 fugashi>=1.4,<2
 unidic-lite==1.0.8
 pykakasi>=2.3,<3
+Pillow>=11,<14

@@ -24,20 +24,30 @@ m.$('search').value='不存在的检索结果';m.$('search').dispatchEvent(new m
 m.click(m.$('reset-search'));assert.equal(m.document.querySelectorAll('.event-row').length,12);
 m.$('search').value='卑弥呼';m.$('search').dispatchEvent(new m.window.Event('input'));assert.ok(m.document.querySelectorAll('.event-row').length>0,'full-body search');m.click(m.$('reset-search'));
 m.$('category').value='war';m.$('category').dispatchEvent(new m.window.Event('change'));assert.ok(m.document.querySelectorAll('.event-row').length>0);assert.match(m.document.querySelector('.event-category').textContent,/战争/);m.click(m.$('reset-search'));
-m.click(m.$('start-reading'));assert.equal(m.$('reader').open,true);assert.equal(m.$('previous-event').disabled,true);
+m.click(m.$('start-reading'));assert.equal(m.location.href,'readings/'+m.events[0].stem+'.html');m.location.hash='#read-'+m.events[0].id;assert.equal(m.$('reader').open,true);assert.equal(m.$('previous-event').disabled,true);
 m.click(m.$('toggle-kana'));assert.ok(m.$('reader').classList.contains('hide-kana'));assert.ok(!m.$('reader').classList.contains('hide-zh'));m.click(m.$('toggle-zh'));assert.ok(m.$('reader').classList.contains('hide-zh'));
 for(const e of m.events){m.location.hash='#read-'+e.id;assert.equal(m.document.querySelectorAll('.paragraph-pair').length,e.paragraphs.length,e.stem);assert.equal(m.$('reader-audio').src,e.audio);assert.equal(m.$('download-article').getAttribute('href'),'translations/'+e.stem+'.md');assert.equal(m.$('open-recording').getAttribute('href'),'recording.html#'+e.id);assert.equal(m.$('reader-source-note').hidden,!e.sourceNote);}
 assert.equal(m.$('next-event').disabled,true);m.click(m.$('close-reader'));assert.equal(m.$('reader').open,false);assert.equal(m.$('reader-audio').pausedByTest,true);
-const r=setup('recording.html','recording.js');let totalSlides=0;
+const r=setup('recording.html','recording.js');let totalSentences=0;
 const strip=t=>t.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,'$1');
 for(const e of r.events){
- r.location.hash=e.id;assert.equal(r.$('video-opening').hidden,false);assert.equal(r.$('video-chapter').textContent,e.group);assert.equal(r.$('video-year').textContent,String(e.year));
- const sentences=e.paragraphs.flatMap(p=>p.sentences);assert.equal(r.$('slide-select').querySelectorAll('option').length,sentences.length+2);
- sentences.forEach((s,i)=>{r.location.hash=e.id+'/'+(i+2);assert.equal(r.$('video-reading').hidden,false);const ja=r.$('video-japanese').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(s.ja));assert.equal(r.$('video-chinese').textContent,s.zh);});
- r.location.hash=e.id+'/'+(sentences.length+2);assert.equal(r.$('video-ending').hidden,false);assert.equal(r.$('slide-next').disabled,true);totalSlides+=sentences.length+2;
+ r.location.hash=e.id;
+ const sentences=e.paragraphs.flatMap(p=>p.sentences),rows=[...r.$('video-sentences').querySelectorAll('.reading-line')];
+ assert.equal(rows.length,sentences.length,e.stem);
+ assert.equal(r.$('video-chapter').textContent,e.group);
+ assert.equal(r.$('book-page-image').getAttribute('src'),'assets/book-pages/'+String(e.pages.at(-1)).padStart(3,'0')+'.webp');
+ assert.equal(r.$('slide-select').querySelectorAll('option').length,sentences.length);
+ rows.forEach((row,i)=>{const ja=row.querySelector('.line-ja').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(sentences[i].ja));assert.equal(row.querySelector('.line-zh').textContent,sentences[i].zh);});
+ sentences.forEach((sentence,i)=>{r.location.hash=e.id+'/'+(i+1);assert.equal(r.$('video-sentences').querySelectorAll('.is-current').length,1);assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,String(i));});
+ assert.equal(r.$('slide-next').disabled,true);assert.equal(r.$('reader-audio').getAttribute('src'),e.audio);totalSentences+=sentences.length;
+ const standalone=parseHTML(fs.readFileSync(root+'/readings/'+e.stem+'.html','utf8')).document;
+ assert.equal(standalone.body.dataset.eventId,e.id,'permalink starts with its own article');
+ assert.equal(standalone.querySelectorAll('.reading-line').length,sentences.length);
+ assert.equal(standalone.getElementById('book-page-image').getAttribute('src'),'../assets/book-pages/'+String(e.pages.at(-1)).padStart(3,'0')+'.webp');
+ for(const file of e.pages)assert.ok(fs.existsSync(root+'/assets/book-pages/'+String(file).padStart(3,'0')+'.webp'));
 }
 r.click(r.$('recording-zh'));assert.ok(r.$('video-canvas').classList.contains('hide-zh'));assert.ok(!r.$('video-canvas').classList.contains('hide-kana'));r.click(r.$('recording-kana'));assert.ok(r.$('video-canvas').classList.contains('hide-kana'));
-r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true});key.key='ArrowRight';r.document.dispatchEvent(key);assert.ok(r.location.hash.endsWith('/2'));
+r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true,cancelable:true});key.key='ArrowDown';r.document.dispatchEvent(key);assert.ok(key.defaultPrevented);assert.ok(r.location.hash.endsWith('/2'));
 r.click(r.$('recording-annotations'));
 const layer=r.$('annotation-layer');layer.getBoundingClientRect=()=>({width:960,height:540,left:100,top:80});
 for(const [type,x] of [['pointerdown',200],['pointermove',300],['pointerup',400]]){const event=new r.window.Event(type,{bubbles:true,cancelable:true});Object.assign(event,{pointerId:1,pointerType:'pen',button:0,isPrimary:true,clientX:x,clientY:180});layer.dispatchEvent(event);}
@@ -47,4 +57,16 @@ r.click(r.$('annotation-previous'));assert.ok(r.location.hash.endsWith('/2'));as
 r.click(r.$('recording-kana'));r.click(r.$('recording-zh'));assert.equal(r.$('annotation-ink').children.length,1,'language toggles preserve annotations');
 r.click(r.$('recording-annotations'));assert.equal(r.$('annotation-tools').hidden,true);assert.equal(r.$('annotation-ink').children.length,1);
 for(const x of [m,r]){const ids=[...x.document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(ids.length,new Set(ids).size);}
-console.log(`PASS: catalogue, pagination, chapter/topic filters, search, all ${m.events.length} readers, audio controls, independent language switches and ${totalSlides} aligned recording slides.`);
+console.log(`PASS: catalogue, pagination, chapter/topic filters, search, all ${m.events.length} readers and permalinks, source pages, audio controls, independent language switches and ${totalSentences} aligned sentence rows.`);
+
+const keyboard=(key,target=r.document)=>{const e=new r.window.Event('keydown',{bubbles:true,cancelable:true});e.key=key;target.dispatchEvent(e);return e;};
+r.location.hash=r.events[0].id;
+keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','first-line boundary');
+keyboard('End');assert.equal(r.$('slide-next').disabled,true);const lastHash=r.location.hash;keyboard('ArrowDown');assert.equal(r.location.hash,lastHash,'last-line boundary');
+keyboard('Home');keyboard('ArrowDown',r.$('recording-source-page'));assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','native form keys do not move the reading');
+keyboard('ArrowDown');keyboard('ArrowDown');keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'1');
+const selected=r.location.hash;keyboard('[');assert.match(r.$('book-page-image').src,/012.webp$/);assert.equal(r.location.hash,selected,'book-page switching preserves the current sentence');keyboard(']');assert.match(r.$('book-page-image').src,/013.webp$/);
+r.click(r.$('video-sentences').querySelector('[data-line="4"]'));assert.ok(r.location.hash.endsWith('/5'),'click a sentence');
+r.location.hash=r.events[0].id+'/nonsense';assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0');
+const permalink=setup('readings/'+m.events[20].stem+'.html','recording.js');assert.equal(permalink.$('recording-event').value,m.events[20].id);assert.equal(permalink.$('book-page-image').getAttribute('src'),'../assets/book-pages/'+String(m.events[20].pages.at(-1)).padStart(3,'0')+'.webp');
+console.log('PASS: up/down, first/last boundaries, ignored form keys, source-page switching, click selection and direct permalink initialization.');

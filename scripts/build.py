@@ -37,22 +37,22 @@ def markdown(a,bilingual):
  lines += ['---','','来源：《萌えて覚える社会の常識 日本史年表》，日本史愛好倶楽部，PHP研究所，2009。','']
  return '\n'.join(lines)
 def standalone(e,prev,next):
- sections=''
- if e['bodyHeading']:sections+=f'<div id="reader-body-heading"><h3 lang="ja">{ruby(e["bodyHeading"])}</h3><p class="translation">{esc(e["bodyHeadingZh"])}</p></div>'
- for p in e['paragraphs']:
-  sections+='<section class="paragraph-pair">'
-  if p['heading']:sections+=f'<h3 lang="ja">{ruby(p["heading"])}</h3><p class="translation">{esc(p["headingZh"])}</p>'
-  sections+=f'<p class="paragraph-ja" lang="ja">{ruby(p["ja"])}</p><p class="paragraph-zh translation">{esc(p["zh"])}</p></section>'
- refs=''.join(f'<p><a href="{esc(r["url"])}">{esc(r["title"])}</a></p>' for r in e['sourceReferences'])
- note=f'<details class="source-note"><summary>整理说明</summary><p>{esc(e["sourceNote"])}</p>{refs}</details>' if e['sourceNote'] else ''
- navigation=''.join(f'<a href="{esc(x["stem"])}.html">{label}</a>' for x,label in [(prev,'← 上一篇'),(next,'下一篇 →')] if x)
- return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{esc(e['description'])}"><meta name="theme-color" content="#f7f6f0"><title>{esc(e['titleZh'])} · 日本史年表 | EverJapan</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="../styles.css"><script src="../reading.js" defer></script></head>
-<body><main class="standalone"><header class="standalone-header"><a href="../index.html#read-{e['id']}">← 日本史年表 · 阅读目录</a><a href="../recording.html#{e['id']}">视频排版 ↗</a></header>
-<div class="reader-heading"><div><p class="eyebrow">{esc(e['group'])} · {esc(e['year'])} · 原书 p.{esc('–'.join(map(str,e['pages'])))}</p><h1 lang="ja">{ruby(e['title'])}</h1><p class="reader-subtitle" lang="ja">{ruby(e['subtitle'])}</p><p class="reader-title-zh translation">{esc(e['titleZh'])} · {esc(e['subtitleZh'])}</p></div><img src="../assets/{e['image']}" alt="{esc(e['titleZh'])}" width="115" height="150"></div>
-<div class="reader-toolbar"><span class="reader-view-label">日中对照</span><div class="reader-switches"><button type="button" id="toggle-kana" aria-pressed="true">あ 假名</button><button type="button" id="toggle-zh" aria-pressed="true">中 译文</button></div></div>
-<div class="excerpt-label"><span>日语朗读 · Nanami</span><a href="../{esc(e['audio'])}" download>↓ 下载 MP3</a></div><div class="audio-player"><audio controls preload="none" id="reader-audio" src="../{esc(e['audio'])}" aria-label="日语朗读"></audio><label>语速 <select id="audio-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label></div>
-{sections}{note}<footer class="reader-bottom"><a href="../translations/{esc(e['stem'])}.md" download>↓ 下载日中对照文稿</a><a href="../articles/{esc(e['stem'])}.md" download>↓ 日文文稿</a><nav>{navigation}</nav></footer><p class="excerpt-note">《萌えて覚える社会の常識 日本史年表》 · 日本史愛好倶楽部 / PHP研究所 · 2009<br>年代与表述依原书整理；补充说明另列。<a href="../index.html#about">关于本书</a></p></main></body></html>'''
+ template=(ROOT/'recording.html').read_text()
+ template=template.replace('<meta name="robots" content="noindex, nofollow">', f'<meta name="description" content="{esc(e["description"])}">')
+ template=re.sub(r'<title>.*?</title>', f'<title>{esc(e["titleZh"])} · 原书对照朗读 | EverJapan</title>', template)
+ template=template.replace('<body class="recording-page">', f'<body class="recording-page" data-base="../" data-event-id="{e["id"]}">')
+ template=re.sub(r'(href|src)="([^"#]+)"', lambda m: m[0] if re.match(r'[a-z]+:|//',m[2]) else f'{m[1]}="../{m[2]}"', template)
+ template=template.replace('../assets/book-pages/013.webp',f'../assets/book-pages/{e["pages"][-1]:03}.webp')
+ template=template.replace('alt="原书第 13 页"',f'alt="原书第 {e["pages"][-1]} 页"')
+ # Include readable text before JavaScript runs, while sharing the recording controls.
+ title=f'<h2 id="video-event-title" lang="ja">{ruby(e["title"])}</h2>'
+ template=template.replace('<h2 id="video-event-title" lang="ja"></h2>',title)
+ template=template.replace('<p id="video-event-subtitle" lang="ja"></p>',f'<p id="video-event-subtitle" lang="ja">{ruby(e["subtitle"])}</p>')
+ lines=''.join(f'<div class="reading-line" role="listitem"><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation">{esc(sentence["zh"])}</p></div>' for p in e['paragraphs'] for sentence in p['sentences'])
+ template=template.replace('aria-label="日文原文与中文对照"></div>',f'aria-label="日文原文与中文对照">{lines}</div>')
+ template=template.replace('../audio/012-邪馬台国.mp3','../'+esc(e['audio']))
+ template=template.replace('../translations/012-邪馬台国.md','../translations/'+esc(e['stem'])+'.md')
+ return template
 def main(skip_enrich=False,export=None):
  if not skip_enrich:
   from enrich import enrich_file
