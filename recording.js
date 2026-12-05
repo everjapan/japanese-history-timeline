@@ -69,7 +69,7 @@
     $("reading-dialog-title").innerHTML = ruby(event.title);
     subtitle.innerHTML = ruby(event.subtitle);
     subtitle.hidden = !event.subtitle;
-    $("reading-dialog-body").innerHTML = heading(event.bodyHeading) + event.paragraphs.map(paragraph =>
+    $("reading-dialog-body").innerHTML = heading(event.secondPageHeading) + heading(event.bodyHeading) + event.paragraphs.map(paragraph =>
       heading(paragraph.heading) + `<p class="paragraph-ja">${ruby(paragraph.ja)}</p>`
     ).join("");
   }
