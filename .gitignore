@@ -4,5 +4,6 @@ __pycache__/
 .pytest_cache/
 _site/
 .tmp/
+/videos/
 scripts/source-manifest.json
 node_modules/
