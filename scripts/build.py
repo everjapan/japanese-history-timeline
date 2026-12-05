@@ -16,7 +16,7 @@ def adapter(a,index):
  if a['category']=='religion':a['category']='culture'
  meta=ROOT/'audio'/f'{a["stem"]}.json'
  duration=json.loads(meta.read_text())['seconds'] if meta.exists() else 0
- return dict(id=f'p{a["pages"][0]:03}-'+hashlib.sha256(a['stem'].encode()).hexdigest()[:6],stem=a['stem'],title=a['furigana_title'],titlePlain=a['title'],titleZh=a['title_zh'],subtitle=a.get('furigana_subtitle',''),subtitleZh=a.get('subtitle_zh',''),year=a['year_label'],chapter=a['chapter'],group=CHAPTERS[a['chapter']],pages=a['pages'],kind=a['kind'],category=a['category'],categoryLabel=LABELS[a['category']],image=a['image'],description=a['description'],audio=a['audio'],duration=f'{int(duration)//60}:{int(duration)%60:02d} 朗读',sourceNote=a.get('source_note',''),sourceReferences=a.get('source_references',[]),bodyHeading=a.get('furigana_body_heading',''),bodyHeadingZh=a.get('body_heading_zh',''),paragraphs=[dict(ja=p['furigana'],zh=p['zh'],heading=p.get('furigana_heading',''),headingZh=p.get('heading_zh',''),sentences=[dict(ja=s['furigana'],zh=s['zh']) for s in p['sentences']]) for p in a['paragraphs']],search=' '.join([a['title'],a['title_zh'],a.get('subtitle',''),a.get('subtitle_zh',''),a['year_label'],*(p['ja']+p['zh'] for p in a['paragraphs'])]).lower())
+ return dict(id=f'p{a["pages"][0]:03}-'+hashlib.sha256(a['stem'].encode()).hexdigest()[:6],stem=a['stem'],title=a['furigana_title'],titlePlain=a['title'],titleZh=a['title_zh'],subtitle=a.get('furigana_subtitle',''),subtitleZh=a.get('subtitle_zh',''),year=a['year_label'],chapter=a['chapter'],group=CHAPTERS[a['chapter']],pages=a['pages'],kind=a['kind'],category=a['category'],categoryLabel=LABELS[a['category']],image=a['image'],description=a['description'],audio=a['audio'],duration=f'{int(duration)//60}:{int(duration)%60:02d} 朗读',sourceNote=a.get('source_note',''),sourceReferences=a.get('source_references',[]),secondPageHeading=a.get('furigana_second_page_heading',''),secondPageHeadingZh=a.get('second_page_heading_zh',''),bodyHeading=a.get('furigana_body_heading',''),bodyHeadingZh=a.get('body_heading_zh',''),paragraphs=[dict(ja=p['furigana'],zh=p['zh'],heading=p.get('furigana_heading',''),headingZh=p.get('heading_zh',''),sentences=[dict(ja=s['furigana'],zh=s['zh']) for s in p['sentences']]) for p in a['paragraphs']],search=' '.join([a['title'],a['title_zh'],a.get('subtitle',''),a.get('subtitle_zh',''),a['year_label'],*(p['ja']+p['zh'] for p in a['paragraphs'])]).lower())
 def markdown(a,bilingual):
  lines=[f'# {a["title"]}']
  if bilingual:lines+=['','> '+a['title_zh']]
@@ -42,13 +42,20 @@ def standalone(e,prev,next):
  template=re.sub(r'<title>.*?</title>', f'<title>{esc(e["titleZh"])} · 原书对照朗读 | EverJapan</title>', template)
  template=template.replace('<body class="recording-page">', f'<body class="recording-page" data-base="../" data-event-id="{e["id"]}">')
  template=re.sub(r'(href|src)="([^"#]+)"', lambda m: m[0] if re.match(r'[a-z]+:|//',m[2]) else f'{m[1]}="../{m[2]}"', template)
- template=template.replace('../assets/book-pages/013.webp',f'../assets/book-pages/{e["pages"][-1]:03}.webp')
- template=template.replace('alt="原书第 13 页"',f'alt="原书第 {e["pages"][-1]} 页"')
+ frames=''.join(f'<div class="book-page-frame"><img src="../assets/book-pages/{page:03}.webp" alt="原书第 {page} 页" draggable="false"></div>' for page in e['pages'])
+ template=re.sub(r'(<section class="book-source"[^>]+>).*?(</section>)',lambda m:m[1]+frames+m[2],template,flags=re.S)
+ template=template.replace('原书 p.12–13','原书 p.'+'–'.join(map(str,e['pages'])))
  # Include readable text before JavaScript runs, while sharing the recording controls.
- title=f'<h2 id="video-event-title" lang="ja">{ruby(e["title"])}</h2>'
- template=template.replace('<h2 id="video-event-title" lang="ja"></h2>',title)
- template=template.replace('<p id="video-event-subtitle" lang="ja"></p>',f'<p id="video-event-subtitle" lang="ja">{ruby(e["subtitle"])}</p>')
- lines=''.join(f'<div class="reading-line" role="listitem"><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation">{esc(sentence["zh"])}</p></div>' for p in e['paragraphs'] for sentence in p['sentences'])
+ if e['secondPageHeading']:
+  sentences=[{'ja':e['secondPageHeading'],'zh':e['secondPageHeadingZh']}]
+ else:
+  sentences=[{'ja':e['title'],'zh':e['titleZh']}]
+  if e['subtitle']:sentences.append({'ja':e['subtitle'],'zh':e['subtitleZh']})
+ if e['bodyHeading']:sentences.append({'ja':e['bodyHeading'],'zh':e['bodyHeadingZh']})
+ for paragraph in e['paragraphs']:
+  if paragraph['heading']:sentences.append({'ja':paragraph['heading'],'zh':paragraph['headingZh']})
+  sentences.extend(paragraph['sentences'])
+ lines=''.join(f'<div class="reading-line" role="listitem"{"" if index==0 else " hidden"}><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation">{esc(sentence["zh"])}</p></div>' for index,sentence in enumerate(sentences))
  template=template.replace('aria-label="日文原文与中文对照"></div>',f'aria-label="日文原文与中文对照">{lines}</div>')
  template=template.replace('../audio/012-邪馬台国.mp3','../'+esc(e['audio']))
  template=template.replace('../translations/012-邪馬台国.md','../translations/'+esc(e['stem'])+'.md')

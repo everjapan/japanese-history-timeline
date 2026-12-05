@@ -27,6 +27,9 @@ for path in sorted((ROOT/'texts').glob('*.json')):
   for field in ['title','title_zh','year_label','description','image','audio','furigana_title']:check(bool(a.get(field)),'Missing '+field+': '+stem)
   ruby_check(a['furigana_title'],a['title'],stem+' title')
   if a.get('subtitle'):ruby_check(a['furigana_subtitle'],a['subtitle'],stem+' subtitle')
+  if len(a['pages'])==2:
+   check(bool(a.get('second_page_heading') and a.get('second_page_heading_zh')),'Missing second-page heading: '+stem)
+   if a.get('second_page_heading'):ruby_check(a['furigana_second_page_heading'],a['second_page_heading'],stem+' second-page heading')
   if a.get('body_heading'):
    check(bool(a.get('body_heading_zh')),'Missing body heading translation: '+stem)
    ruby_check(a['furigana_body_heading'],a['body_heading'],stem+' body heading')

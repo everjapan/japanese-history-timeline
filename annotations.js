@@ -235,7 +235,7 @@
       chooseTool("pen");
     }));
     document.addEventListener("keydown", event => {
-      if (event.defaultPrevented || event.altKey || event.target.closest?.("input, select, textarea, [contenteditable]")) return;
+      if (event.defaultPrevented || event.altKey || event.target.closest?.("dialog, input, select, textarea, [contenteditable]")) return;
       const keyName = event.key.toLowerCase();
       if (event.ctrlKey || event.metaKey) {
         if ((enabled || document.fullscreenElement === stage) && keyName === "z") {

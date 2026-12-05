@@ -121,6 +121,7 @@ def prepare(article):
   for s in p['sentences']:s['furigana']=annotate(s['ja'])
   if p.get('heading'):p['furigana_heading']=annotate(p['heading'])
  if article.get('body_heading'):article['furigana_body_heading']=annotate(article['body_heading'])
+ if article.get('second_page_heading'):article['furigana_second_page_heading']=annotate(article['second_page_heading'])
  # Narration keeps normal Japanese text, correcting only verified names and numbers.
  source='\n\n'.join([article['title'],article.get('subtitle',''),*(p['ja'] for p in article['paragraphs'])])
  pronunciation={k:hira(v) for k,v in {**SHARED,**article['readings']}.items()}

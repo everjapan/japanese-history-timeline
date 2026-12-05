@@ -29,25 +29,40 @@ m.click(m.$('toggle-kana'));assert.ok(m.$('reader').classList.contains('hide-kan
 for(const e of m.events){m.location.hash='#read-'+e.id;assert.equal(m.document.querySelectorAll('.paragraph-pair').length,e.paragraphs.length,e.stem);assert.equal(m.$('reader-audio').src,e.audio);assert.equal(m.$('download-article').getAttribute('href'),'translations/'+e.stem+'.md');assert.equal(m.$('open-recording').getAttribute('href'),'recording.html#'+e.id);assert.equal(m.$('reader-source-note').hidden,!e.sourceNote);}
 assert.equal(m.$('next-event').disabled,true);m.click(m.$('close-reader'));assert.equal(m.$('reader').open,false);assert.equal(m.$('reader-audio').pausedByTest,true);
 const r=setup('recording.html','recording.js');let totalSentences=0;
+const pageImages=(doc,base,e)=>assert.deepEqual(
+ [...doc.querySelectorAll('#book-spread img')].map(img=>img.getAttribute('src')),
+ Array.from(e.pages,page=>base+'assets/book-pages/'+String(page).padStart(3,'0')+'.webp')
+);
 const strip=t=>t.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,'$1');
 for(const e of r.events){
  r.location.hash=e.id;
  const sentences=e.paragraphs.flatMap(p=>p.sentences),rows=[...r.$('video-sentences').querySelectorAll('.reading-line')];
- assert.equal(rows.length,sentences.length,e.stem);
+ const headings=e.pages.length===2
+  ? [{key:'second-page-heading',ja:e.secondPageHeading,zh:e.secondPageHeadingZh}]
+  : [{key:'title',ja:e.title,zh:e.titleZh},...(e.subtitle?[{key:'subtitle',ja:e.subtitle,zh:e.subtitleZh}]:[])];
+ if(e.bodyHeading)headings.push({key:'body-heading',ja:e.bodyHeading,zh:e.bodyHeadingZh});
+ let bodyLine=0;
+ const steps=[...headings,...e.paragraphs.flatMap((p,i)=>[
+  ...(p.heading?[{key:'heading-'+(i+1),ja:p.heading,zh:p.headingZh}]:[]),
+  ...p.sentences.map(sentence=>({...sentence,key:String(++bodyLine)})),
+ ])];
+ assert.equal(rows.length,steps.length,e.stem);
+ assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0');
  assert.equal(r.$('video-chapter').textContent,e.group);
- assert.equal(r.$('book-page-image').getAttribute('src'),'assets/book-pages/'+String(e.pages.at(-1)).padStart(3,'0')+'.webp');
- assert.equal(r.$('slide-select').querySelectorAll('option').length,sentences.length);
- rows.forEach((row,i)=>{const ja=row.querySelector('.line-ja').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(sentences[i].ja));assert.equal(row.querySelector('.line-zh').textContent,sentences[i].zh);});
- sentences.forEach((sentence,i)=>{r.location.hash=e.id+'/'+(i+1);assert.equal(r.$('video-sentences').querySelectorAll('.is-current').length,1);assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,String(i));});
+ pageImages(r.document,'',e);
+ assert.equal(r.$('slide-select').querySelectorAll('option').length,steps.length);
+ rows.forEach((row,i)=>{const ja=row.querySelector('.line-ja').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(steps[i].ja));assert.equal(row.querySelector('.line-zh').textContent,steps[i].zh);});
+ steps.forEach((step,i)=>{r.location.hash=e.id+'/'+step.key;assert.equal(r.$('video-sentences').querySelectorAll('.reading-line:not([hidden])').length,1);assert.equal(r.$('video-sentences').querySelector('.reading-line:not([hidden])').dataset.line,String(i));});
  assert.equal(r.$('slide-next').disabled,true);assert.equal(r.$('reader-audio').getAttribute('src'),e.audio);totalSentences+=sentences.length;
  const standalone=parseHTML(fs.readFileSync(root+'/readings/'+e.stem+'.html','utf8')).document;
  assert.equal(standalone.body.dataset.eventId,e.id,'permalink starts with its own article');
- assert.equal(standalone.querySelectorAll('.reading-line').length,sentences.length);
- assert.equal(standalone.getElementById('book-page-image').getAttribute('src'),'../assets/book-pages/'+String(e.pages.at(-1)).padStart(3,'0')+'.webp');
+ assert.equal(standalone.querySelectorAll('.reading-line').length,steps.length);
+ pageImages(standalone,'../',e);
  for(const file of e.pages)assert.ok(fs.existsSync(root+'/assets/book-pages/'+String(file).padStart(3,'0')+'.webp'));
 }
 r.click(r.$('recording-zh'));assert.ok(r.$('video-canvas').classList.contains('hide-zh'));assert.ok(!r.$('video-canvas').classList.contains('hide-kana'));r.click(r.$('recording-kana'));assert.ok(r.$('video-canvas').classList.contains('hide-kana'));
-r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true,cancelable:true});key.key='ArrowDown';r.document.dispatchEvent(key);assert.ok(key.defaultPrevented);assert.ok(r.location.hash.endsWith('/2'));
+r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true,cancelable:true});key.key='ArrowDown';r.document.dispatchEvent(key);assert.ok(key.defaultPrevented);assert.ok(r.location.hash.endsWith('/body-heading'));
+r.location.hash=r.events[0].id+'/2';
 r.click(r.$('recording-annotations'));
 const layer=r.$('annotation-layer');layer.getBoundingClientRect=()=>({width:960,height:540,left:100,top:80});
 for(const [type,x] of [['pointerdown',200],['pointermove',300],['pointerup',400]]){const event=new r.window.Event(type,{bubbles:true,cancelable:true});Object.assign(event,{pointerId:1,pointerType:'pen',button:0,isPrimary:true,clientX:x,clientY:180});layer.dispatchEvent(event);}
@@ -63,10 +78,12 @@ const keyboard=(key,target=r.document)=>{const e=new r.window.Event('keydown',{b
 r.location.hash=r.events[0].id;
 keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','first-line boundary');
 keyboard('End');assert.equal(r.$('slide-next').disabled,true);const lastHash=r.location.hash;keyboard('ArrowDown');assert.equal(r.location.hash,lastHash,'last-line boundary');
-keyboard('Home');keyboard('ArrowDown',r.$('recording-source-page'));assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','native form keys do not move the reading');
+keyboard('Home');keyboard('ArrowDown',r.$('recording-event'));assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','native form keys do not move the reading');
 keyboard('ArrowDown');keyboard('ArrowDown');keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'1');
-const selected=r.location.hash;keyboard('[');assert.match(r.$('book-page-image').src,/012.webp$/);assert.equal(r.location.hash,selected,'book-page switching preserves the current sentence');keyboard(']');assert.match(r.$('book-page-image').src,/013.webp$/);
-r.click(r.$('video-sentences').querySelector('[data-line="4"]'));assert.ok(r.location.hash.endsWith('/5'),'click a sentence');
+const spread=[...r.$('book-spread').querySelectorAll('img')];
+assert.ok(r.location.hash.endsWith('/body-heading'));
+keyboard('ArrowRight');assert.ok(r.location.hash.endsWith('/1'));
+assert.deepEqual([...r.$('book-spread').querySelectorAll('img')],spread,'switching subtitles leaves both images in place');
 r.location.hash=r.events[0].id+'/nonsense';assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0');
-const permalink=setup('readings/'+m.events[20].stem+'.html','recording.js');assert.equal(permalink.$('recording-event').value,m.events[20].id);assert.equal(permalink.$('book-page-image').getAttribute('src'),'../assets/book-pages/'+String(m.events[20].pages.at(-1)).padStart(3,'0')+'.webp');
-console.log('PASS: up/down, first/last boundaries, ignored form keys, source-page switching, click selection and direct permalink initialization.');
+const permalink=setup('readings/'+m.events[20].stem+'.html','recording.js');assert.equal(permalink.$('recording-event').value,m.events[20].id);pageImages(permalink.document,'../',m.events[20]);
+console.log('PASS: up/down, first/last boundaries, ignored form keys, fixed book spread, single visible subtitle and direct permalink initialization.');
