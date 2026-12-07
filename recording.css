@@ -150,9 +150,8 @@
   margin: 0;
   font: 600 36px/1.34 var(--serif);
   line-break: strict;
-  word-break: auto-phrase;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .line-ja rt { font: 400 14px/1.22 var(--sans); color: #d6e0c8; }
 .line-zh {
