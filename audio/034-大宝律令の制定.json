@@ -1,8 +1,8 @@
 {
-  "fingerprint": "230c88c0b8fa0f7d43fe68dd650f654e8a4ad5203b7fcc428852f3eebfff333f",
+  "fingerprint": "65dfe4ec72ef643a2e34c0029625f1644b9f44c6581f6d4da99c6bd4f70223c4",
   "voice": "ja-JP-NanamiNeural",
   "rate": "-5%",
-  "seconds": 123.48,
+  "seconds": 123.384,
   "text_sha256": "0a0ff2e624e65acb2f8f5a29a1bfddb33089e730e91201c42caa1877cc4a56b3",
-  "speech_sha256": "853a3024e945fcbc04558981f9b6eee80d1378a7dcb288c33637dcd485898eb3"
+  "speech_sha256": "b9d69ad4bb7a67fb8d05644488a865fef4cf6a8df0ce2d8f30453c162bfeb7b1"
 }
