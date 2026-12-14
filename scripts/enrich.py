@@ -4,7 +4,7 @@ import json,re,hashlib,os
 from pathlib import Path
 import fugashi
 from pykakasi import kakasi
-from numeric_furigana import number_spans
+from numeric_furigana import KANJI_NUMERALS,number_spans
 ROOT=Path(__file__).resolve().parents[1]
 TAGGER=fugashi.Tagger();KAKASI=kakasi()
 KANJI=re.compile(r'[一-龯々〆〇]')
@@ -12,6 +12,8 @@ RUBY=re.compile(r'\[([^\[\]|]+)\|([^\[\]|]+)\]')
 COMMON={'日本':'にほん','日本史':'にほんし','日本書紀':'にほんしょき','古事記':'こじき','大和':'やまと','大和朝廷':'やまとちょうてい','朝廷':'ちょうてい','倭国':'わこく','朝鮮半島':'ちょうせんはんとう','高句麗':'こうくり','百済':'くだら','新羅':'しらぎ','伽耶':'かや','唐':'とう','隋':'ずい','宋':'そう','呉':'ご','魏':'ぎ','蜀':'しょく','幾内':'きない','蝦夷':'えみし','律令':'りつりょう','国造':'くにのみやつこ','遣使':'けんし','太政大臣':'だいじょうだいじん','国司':'こくし','源氏':'げんじ','平氏':'へいし','明治':'めいじ','江戸':'えど','幕府':'ばくふ','関ヶ原':'せきがはら','一揆':'いっき','将軍':'しょうぐん','大坂':'おおさか','大津':'おおつ','上皇':'じょうこう','法皇':'ほうおう'}
 SHARED=json.loads((ROOT/'scripts/readings.json').read_text(encoding='utf-8'))
 NUMERIC_PATTERN=r'\d+(?:年半|世紀|ヶ?月|か月|カ月|箇月|年|人|歳|万|千|百|日|階|条|代|回|度|隻|枚)?'
+CONTEXT_READINGS={'都':'みやこ','間':'かん','後':'ご'}
+DURATION_SUFFIX=re.compile(r'[\d'+KANJI_NUMERALS+r'数何]+(?:年半|世紀|[ヶかカ箇]?月|週間|時間|年|日|分|秒)([間後])')
 def hira(s):return ''.join(chr(ord(c)-0x60) if 'ァ'<=c<='ヶ' else c for c in s)
 def number(n):
  n=int(n)
@@ -59,23 +61,34 @@ def annotate_plain(s):
   else:result.append(text)
  result.append(s[offset:])
  return ''.join(result)
+def contextual_readings(text,tokens):
+ readings={};boundaries={0};ends=set();cursor=0
+ for token in tokens:
+  start=text.find(token.surface,cursor);cursor=start+len(token.surface)
+  boundaries.update((start,cursor));ends.add(cursor)
+  # UniDic can split 都 from names such as 東京都 and compounds such as 都道府県.
+  if token.surface=='都' and not KANJI.search(text[max(0,start-1):start]+text[cursor:cursor+1]):
+   readings[start]=CONTEXT_READINGS[token.surface]
+ for match in DURATION_SUFFIX.finditer(text):
+  # A suffix may end a token such as 年間, but must not split a word such as 後半.
+  if match.end() in ends:readings[match.start(1)]=CONTEXT_READINGS[match[1]]
+ return readings,boundaries
 def prepare(article):
  article['readings']={k:hira(v) for k,v in article.get('readings',{}).items()}
  words={k:hira(v) for k,v in {**COMMON,**SHARED,**article['readings']}.items()}
  # Article-specific proper names take precedence over generic dictionary analyses.
- pattern=re.compile('|'.join(re.escape(w) for w in sorted(words,key=len,reverse=True)) + '|'+NUMERIC_PATTERN)
+ pattern=re.compile('|'.join([*(re.escape(w) for w in sorted(words,key=len,reverse=True)),*CONTEXT_READINGS,NUMERIC_PATTERN]))
  def annotate_words(text):
   parts=[];offset=0
-  boundaries={0};cursor=0
-  for token in TAGGER(text):
-   start=text.find(token.surface,cursor);cursor=start+len(token.surface)
-   boundaries.update((start,cursor))
+  context,boundaries=contextual_readings(text,TAGGER(text))
   for m in pattern.finditer(text):
+   surface=m[0];read=words.get(surface) or context.get(m.start())
+   if surface in CONTEXT_READINGS and not read:continue
    # Short defaults such as 唐 must not split a token such as 唐津 or 遣唐使.
-   if m[0] in COMMON and len(m[0])<=2 and m[0] not in article['readings'] and m[0] not in SHARED:
+   if surface in COMMON and len(surface)<=2 and surface not in article['readings'] and surface not in SHARED:
     if m.start() not in boundaries or m.end() not in boundaries:continue
    parts.append(annotate_plain(text[offset:m.start()]))
-   surface=m[0];read=words.get(surface) or numeric(surface)
+   read=read or numeric(surface)
    parts.append(f'[{surface}|{read}]' if surface!=read else surface)
    offset=m.end()
   parts.append(annotate_plain(text[offset:]))
@@ -122,11 +135,18 @@ def prepare(article):
   if p.get('heading'):p['furigana_heading']=annotate(p['heading'])
  if article.get('body_heading'):article['furigana_body_heading']=annotate(article['body_heading'])
  if article.get('second_page_heading'):article['furigana_second_page_heading']=annotate(article['second_page_heading'])
- # Narration keeps normal Japanese text, correcting only verified names and numbers.
+ # Narration keeps normal Japanese text with the reviewed readings and numbers expanded.
  source='\n\n'.join([article['title'],article.get('subtitle',''),*(p['ja'] for p in article['paragraphs'])])
  pronunciation={k:hira(v) for k,v in {**SHARED,**article['readings']}.items()}
- speech_pattern=re.compile('|'.join([*(re.escape(w) for w in sorted(pronunciation,key=len,reverse=True)),NUMERIC_PATTERN]))
- article['speech']=speech_pattern.sub(lambda m:pronunciation.get(m[0]) or numeric(m[0]),source)
+ speech_pattern=re.compile('|'.join([*(re.escape(w) for w in sorted(pronunciation,key=len,reverse=True)),*CONTEXT_READINGS,NUMERIC_PATTERN]))
+ context,_=contextual_readings(source,TAGGER(source))
+ def speak(m):
+  surface=m[0]
+  read=pronunciation.get(surface) or context.get(m.start())
+  if read:return read
+  if surface in ('1日','１日') and context.get(m.end()) in ('かん','ご'):return 'いちにち'
+  return numeric(surface)
+ article['speech']=speech_pattern.sub(speak,source)
  article['audio']='audio/'+article['stem']+'.mp3'
  return article
 
