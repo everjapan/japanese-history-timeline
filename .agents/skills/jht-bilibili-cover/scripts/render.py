@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lay out the Japan history Bilibili cover and its centered 4:3 preview."""
+"""Render a 1440×1080 Bilibili cover for the Japan history series."""
 import argparse
 import json
 from pathlib import Path
@@ -53,7 +53,6 @@ def main():
     parser.add_argument("--kana", help="Override the title reading")
     parser.add_argument("--art", type=Path, help="Override the asset named in the JSON")
     parser.add_argument("--art-crop", type=int, nargs=4, metavar=("L", "T", "R", "B"))
-    parser.add_argument("--preview", type=Path, help="Optional 1440×1080 center crop")
     args = parser.parse_args()
     article = json.loads(args.article.read_text())
     title = article["title"]
@@ -63,30 +62,27 @@ def main():
     song_face = font_face("Songti SC:lang=zh-cn,Noto Serif CJK SC")
     sans_face = font_face("Hiragino Sans GB:lang=zh-cn,Noto Sans CJK SC")
 
-    canvas = Image.new("RGB", (1920, 1080))
-    canvas.paste(paper("#f9f5e9", "#efe8d8", (1000, 1080)))
-    canvas.paste(paper("#e0e7d0", "#d3ddc4", (920, 1080)), (1000, 0))
+    canvas = Image.new("RGB", (1440, 1080))
+    canvas.paste(paper("#f9f5e9", "#efe8d8", (760, 1080)))
+    canvas.paste(paper("#e0e7d0", "#d3ddc4", (680, 1080)), (760, 0))
     draw = ImageDraw.Draw(canvas)
-    draw.line((999, 0, 999, 1080), fill="#bec8ad", width=2)
-    draw.ellipse((1031, 240, 1672, 858), fill="#d1dbc1", outline="#b8c4a8", width=2)
+    draw.line((759, 0, 759, 1080), fill="#bec8ad", width=2)
+    draw.ellipse((791, 240, 1432, 858), fill="#d1dbc1", outline="#b8c4a8", width=2)
     art = ink_art(art_path, args.art_crop)
-    canvas.paste(art, (1351 - art.width // 2, 541 - art.height // 2), art)
+    canvas.paste(art, (1111 - art.width // 2, 541 - art.height // 2), art)
     draw = ImageDraw.Draw(canvas)
     rust, ink = "#9e4939", "#202e26"
-    draw.rounded_rectangle((300, 271, 311, 311), radius=5, fill=rust)
+    draw.rounded_rectangle((60, 271, 71, 311), radius=5, fill=rust)
     label = "日本史年表  ·  日语原书朗读"
-    draw.text((327, 291), label, font=fit_font(sans_face, label, 31, 620), fill=ink, anchor="lm")
-    draw.line((300, 355, 925, 355), fill="#ab9f88", width=2)
-    draw.text((300, 440), kana, font=fit_font(title_face, kana, 48, 620), fill=rust, anchor="lm", language="ja")
-    draw.text((293, 559), title, font=fit_font(title_face, title, 150, 632), fill=ink, anchor="lm", language="ja")
-    draw.rounded_rectangle((300, 669, 368, 676), radius=4, fill=rust)
-    draw.text((300, 740), args.hook, font=fit_font(song_face, args.hook, 42, 625),
+    draw.text((87, 291), label, font=fit_font(sans_face, label, 31, 620), fill=ink, anchor="lm")
+    draw.line((60, 355, 685, 355), fill="#ab9f88", width=2)
+    draw.text((60, 440), kana, font=fit_font(title_face, kana, 48, 620), fill=rust, anchor="lm", language="ja")
+    draw.text((53, 559), title, font=fit_font(title_face, title, 150, 632), fill=ink, anchor="lm", language="ja")
+    draw.rounded_rectangle((60, 669, 128, 676), radius=4, fill=rust)
+    draw.text((60, 740), args.hook, font=fit_font(song_face, args.hook, 42, 625),
               fill="#415447", anchor="lm", language="zh-Hans")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(args.output, quality=94, subsampling=0)
-    if args.preview:
-        args.preview.parent.mkdir(parents=True, exist_ok=True)
-        canvas.crop((240, 0, 1680, 1080)).save(args.preview, quality=94, subsampling=0)
 
 
 if __name__ == "__main__":
