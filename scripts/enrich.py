@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 TAGGER=fugashi.Tagger();KAKASI=kakasi()
 KANJI=re.compile(r'[一-龯々〆〇]')
 RUBY=re.compile(r'\[([^\[\]|]+)\|([^\[\]|]+)\]')
-COMMON={'日本':'にほん','日本史':'にほんし','日本書紀':'にほんしょき','古事記':'こじき','大和':'やまと','大和朝廷':'やまとちょうてい','朝廷':'ちょうてい','倭国':'わこく','朝鮮半島':'ちょうせんはんとう','高句麗':'こうくり','百済':'くだら','新羅':'しらぎ','伽耶':'かや','唐':'とう','隋':'ずい','宋':'そう','呉':'ご','魏':'ぎ','蜀':'しょく','幾内':'きない','蝦夷':'えみし','律令':'りつりょう','国造':'くにのみやつこ','遣使':'けんし','太政大臣':'だいじょうだいじん','国司':'こくし','源氏':'げんじ','平氏':'へいし','明治':'めいじ','江戸':'えど','幕府':'ばくふ','関ヶ原':'せきがはら','一揆':'いっき','将軍':'しょうぐん','大坂':'おおさか','大津':'おおつ','上皇':'じょうこう','法皇':'ほうおう'}
+COMMON={'日本':'にほん','日本史':'にほんし','日本書紀':'にほんしょき','古事記':'こじき','大和':'やまと','大和朝廷':'やまとちょうてい','朝廷':'ちょうてい','倭国':'わこく','朝鮮半島':'ちょうせんはんとう','高句麗':'こうくり','百済':'くだら','新羅':'しらぎ','伽耶':'かや','唐':'とう','隋':'ずい','宋':'そう','呉':'ご','魏':'ぎ','蜀':'しょく','幾内':'きない','蝦夷':'えみし','律令':'りつりょう','国造':'くにのみやつこ','遣使':'けんし','太政大臣':'だじょうだいじん','国司':'こくし','源氏':'げんじ','平氏':'へいし','明治':'めいじ','江戸':'えど','幕府':'ばくふ','関ヶ原':'せきがはら','一揆':'いっき','将軍':'しょうぐん','大坂':'おおさか','大津':'おおつ','上皇':'じょうこう','法皇':'ほうおう'}
 SHARED=json.loads((ROOT/'scripts/readings.json').read_text(encoding='utf-8'))
 NUMERIC_PATTERN=r'\d+(?:年半|世紀|ヶ?月|か月|カ月|箇月|年|人|歳|万|千|百|日|階|条|代|回|度|隻|枚)?'
 DURATION_READINGS={'間':'かん','後':'ご'}
@@ -77,8 +77,9 @@ def prepare(article):
  article['readings']={k:hira(v) for k,v in article.get('readings',{}).items()}
  article_words=article['readings'].copy()
  standalone={'都':'みやこ'}
- # 仏 can also stand for France, so use the reviewed reading for each article.
- if '仏' in article_words:standalone['仏']=article_words.pop('仏')
+ # Some single kanji have article-specific readings, such as 仏 and the name 信.
+ for surface in ('仏','信'):
+  if surface in article_words:standalone[surface]=article_words.pop(surface)
  contextual_surfaces=(*standalone,*DURATION_READINGS)
  words={k:hira(v) for k,v in {**COMMON,**SHARED,**article_words}.items()}
  # Article-specific proper names take precedence over generic dictionary analyses.
