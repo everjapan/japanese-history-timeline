@@ -58,10 +58,10 @@ def standalone(e,prev,next):
   <meta name="description" content="{esc(e['description'])}">
   <title>{esc(e['titleZh'])} · 日本史年表 | EverJapan</title>
   <link rel="icon" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../styles.css?v=20261223-daily-reading">
+  <link rel="stylesheet" href="../styles.css?v=20261223-reading-print">
   <script src="../reading.js?v=20261223-daily-reading" defer></script>
 </head>
-<body class="hide-zh" data-event-id="{e['id']}">
+<body class="daily-reading hide-zh" data-event-id="{e['id']}">
   <main class="standalone">
     <header class="standalone-header"><a href="../index.html">← 返回全书目录</a><span>EVERJAPAN · 日本史年表</span></header>
     <div class="reader-heading">

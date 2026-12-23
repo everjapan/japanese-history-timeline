@@ -428,3 +428,67 @@ dialog::backdrop { background: #1e302b70; backdrop-filter: blur(5px); }
   .standalone .paragraph-ja { font-size: 19px; line-height: 2.35; }
   .standalone .paragraph-zh { font-size: 14px; }
 }
+
+@page daily-reading {
+  margin: 16mm 17mm;
+}
+@media print {
+  body.daily-reading { background: #fff; color: #000; }
+  .standalone {
+    page: daily-reading;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .standalone .standalone-header,
+  .standalone .standalone-controls,
+  .standalone .reader-bottom,
+  .standalone img,
+  .standalone button,
+  .standalone audio,
+  .standalone nav {
+    display: none !important;
+  }
+  .standalone .reader-heading {
+    display: block;
+    padding: 0 0 6mm;
+    border-bottom: 1px solid #bbb;
+    break-inside: avoid;
+  }
+  .standalone .eyebrow { font-size: 9pt; color: #555; }
+  .standalone h1 { font-size: 24pt; line-height: 1.7; color: #000; }
+  .standalone .reader-subtitle { font-size: 12pt; line-height: 2; color: #333; }
+  .standalone .reader-title-zh { font-size: 10pt; color: #444; }
+  .standalone-text { padding-top: 3mm; }
+  .standalone-text h2 { font-size: 14pt; color: #000; break-after: avoid; }
+  .standalone .paragraph-pair {
+    padding: 3mm 0;
+    border: 0;
+  }
+  .standalone .paragraph-ja {
+    font-size: 12pt;
+    line-height: 2.05;
+    color: #000;
+    orphans: 3;
+    widows: 3;
+  }
+  .standalone .paragraph-zh,
+  .standalone-text .heading-zh,
+  .standalone-text #reader-body-heading .translation {
+    font-size: 10pt;
+    line-height: 1.65;
+    color: #444;
+  }
+  .standalone .paragraph-zh { border-color: #bbb; margin-top: 2mm; }
+  .standalone .heading-zh { break-after: avoid; }
+  .standalone .source-note:not([open]) { display: none; }
+  .standalone .source-note {
+    background: none;
+    border: 1px solid #ccc;
+    color: #444;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+  .standalone .source-note summary { color: #444; list-style: none; }
+  .standalone .excerpt-note { color: #555; font-size: 9pt; }
+}
