@@ -37,30 +37,58 @@ def markdown(a,bilingual):
  lines += ['---','','来源：《萌えて覚える社会の常識 日本史年表》，日本史愛好倶楽部，PHP研究所，2009。','']
  return '\n'.join(lines)
 def standalone(e,prev,next):
- template=(ROOT/'recording.html').read_text()
- template=template.replace('<meta name="robots" content="noindex, nofollow">', f'<meta name="description" content="{esc(e["description"])}">')
- template=re.sub(r'<title>.*?</title>', f'<title>{esc(e["titleZh"])} · 原书对照朗读 | EverJapan</title>', template)
- template=template.replace('<body class="recording-page">', f'<body class="recording-page" data-base="../" data-event-id="{e["id"]}">')
- template=re.sub(r'(href|src)="([^"#]+)"', lambda m: m[0] if re.match(r'[a-z]+:|//',m[2]) else f'{m[1]}="../{m[2]}"', template)
- frames=''.join(f'<div class="book-page-frame"><img src="../assets/book-pages/{page:03}.webp" alt="原书第 {page} 页" draggable="false"></div>' for page in e['pages'])
- template=re.sub(r'(<section class="book-source"[^>]+>).*?(</section>)',lambda m:m[1]+frames+m[2],template,flags=re.S)
- template=template.replace('原书 p.12–13','原书 p.'+'–'.join(map(str,e['pages'])))
- # Include readable text before JavaScript runs, while sharing the recording controls.
- if e['secondPageHeading']:
-  sentences=[{'ja':e['secondPageHeading'],'zh':e['secondPageHeadingZh']}]
- else:
-  sentences=[{'ja':e['title'],'zh':e['titleZh']}]
-  if e['subtitle']:sentences.append({'ja':e['subtitle'],'zh':e['subtitleZh']})
- if e['bodyHeading']:sentences.append({'ja':e['bodyHeading'],'zh':e['bodyHeadingZh']})
- for paragraph in e['paragraphs']:
-  if paragraph['heading']:sentences.append({'ja':paragraph['heading'],'zh':paragraph['headingZh']})
-  sentences.extend(paragraph['sentences'])
- current_attr=' aria-current="step"'
- lines=''.join(f'<li class="reading-line{" is-current" if index==0 else ""}" data-line="{index}"{current_attr if index==0 else ""}><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation" lang="zh-CN">{esc(sentence["zh"])}</p></li>' for index,sentence in enumerate(sentences))
- template=template.replace('aria-label="日文原文与中文对照"></ol>',f'aria-label="日文原文与中文对照">{lines}</ol>')
- template=template.replace('../audio/012-邪馬台国.mp3','../'+esc(e['audio']))
- template=template.replace('../translations/012-邪馬台国.md','../translations/'+esc(e['stem'])+'.md')
- return template
+ def heading(ja,zh,tag='h2'):
+  return f'<{tag} lang="ja">{ruby(ja)}</{tag}>'+ (f'<p class="heading-zh translation" lang="zh-CN">{esc(zh)}</p>' if zh else '') if ja else ''
+ def neighbor(event,label):
+  return f'<a href="{encodepath(event["stem"])}.html">{label} · {esc(event["titleZh"])}</a>' if event else ''
+ subtitle=f'<p class="reader-subtitle" lang="ja">{ruby(e["subtitle"])}</p>' if e['subtitle'] else ''
+ title_zh=' · '.join(filter(None,[e['titleZh'],e['subtitleZh']]))
+ headings=heading(e['secondPageHeading'],e['secondPageHeadingZh'])+heading(e['bodyHeading'],e['bodyHeadingZh'])
+ paragraphs='\n'.join(
+  f'<div class="paragraph-pair">{heading(p["heading"],p["headingZh"])}<p class="paragraph-ja" lang="ja">{ruby(p["ja"])}</p><p class="paragraph-zh translation" lang="zh-CN">{esc(p["zh"])}</p></div>'
+  for p in e['paragraphs'])
+ refs=''.join(f'<br><a href="{esc(r["url"])}">{esc(r["title"])}</a>' for r in e['sourceReferences'])
+ note=f'<details class="source-note" id="reader-source-note"><summary>整理说明</summary><p>{esc(e["sourceNote"])}{refs}</p></details>' if e['sourceNote'] or refs else ''
+ stem=encodepath(e['stem'])
+ return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{esc(e['description'])}">
+  <title>{esc(e['titleZh'])} · 日本史年表 | EverJapan</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=20261223-daily-reading">
+  <script src="../reading.js?v=20261223-daily-reading" defer></script>
+</head>
+<body class="hide-zh" data-event-id="{e['id']}">
+  <main class="standalone">
+    <header class="standalone-header"><a href="../index.html">← 返回全书目录</a><span>EVERJAPAN · 日本史年表</span></header>
+    <div class="reader-heading">
+      <div><p class="eyebrow">{esc(e['year'])} · {esc(e['group'])} · 原书 p.{'–'.join(map(str,e['pages']))}</p><h1 id="reader-title" lang="ja">{ruby(e['title'])}</h1>{subtitle}<p class="reader-title-zh translation" lang="zh-CN">{esc(title_zh)}</p></div>
+      <img src="../assets/{encodepath(e['image'])}" alt="{esc(e['titleZh'])}" width="115" height="150">
+    </div>
+    <div class="standalone-controls">
+      <div class="reader-toolbar" aria-label="阅读设置">
+        <div class="reader-switches"><button type="button" id="toggle-kana" aria-pressed="true"><span lang="ja">あ</span> 假名读音</button><button type="button" id="toggle-zh" aria-pressed="false">中 中文译文</button></div>
+        <a class="reading-mode-link" id="open-recording" href="../recording.html#{e['id']}">沉浸式阅读 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="audio-player"><audio id="reader-audio" controls preload="metadata" src="../{encodepath(e['audio'])}" aria-label="日语朗读"></audio><label>语速 <select id="audio-speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></label></div>
+    </div>
+    <article class="standalone-text" aria-labelledby="reader-title">
+      <div id="reader-body-heading">{headings}</div>
+      <div id="reader-paragraphs" class="reader-paragraphs">{paragraphs}</div>
+    </article>
+{note}
+    <footer class="reader-bottom">
+      <div><a href="../translations/{stem}.md" download>↓ 日中对照文稿</a><a href="../{encodepath(e['audio'])}" download>↓ 日语 MP3</a></div>
+      <nav aria-label="切换篇目">{neighbor(prev,'← 上一篇')}{neighbor(next,'下一篇 →')}</nav>
+    </footer>
+    <p class="excerpt-note">来源：《萌えて覚える社会の常識 日本史年表》，日本史愛好倶楽部，PHP研究所，2009。</p>
+  </main>
+</body>
+</html>
+'''
 def main(skip_enrich=False,export=None):
  if not skip_enrich:
   from enrich import enrich_file
@@ -84,7 +112,7 @@ def main(skip_enrich=False,export=None):
   if dest==ROOT or ROOT not in dest.parents:raise ValueError('Export must be a child directory of the repository')
   if dest.exists():shutil.rmtree(dest)
   dest.mkdir()
-  for name in ['index.html','styles.css','app.js','data.js','reading.js','recording.html','recording.css','recording.js','annotations.js','catalog.json','CONTENTS.md','.nojekyll']:
+  for name in ['index.html','styles.css','app.js','data.js','reading.js','recording.html','recording.css','recording.js','catalog.json','CONTENTS.md','.nojekyll']:
    shutil.copy2(ROOT/name,dest/name)
   for name in ['assets','articles','translations','readings','audio']:
    shutil.copytree(ROOT/name,dest/name,ignore=shutil.ignore_patterns('*.tmp','*.json') if name=='audio' else None)

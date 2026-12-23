@@ -394,3 +394,37 @@ dialog::backdrop { background: #1e302b70; backdrop-filter: blur(5px); }
 .appendix-intro {padding:16px 20px;margin:0 0 24px;background:#edf0e4;border:1px solid #dde4d2;border-radius:5px;font-size:12px;line-height:2.1;color:#7a866e}
 .appendix-intro summary {cursor:pointer;color:var(--green)}
 .appendix-intro p[lang=ja] {font:15px/2.3 var(--serif);color:#51684a}
+
+/* Daily article reading: a comfortable text column with listening controls always within reach. */
+.standalone { padding-bottom: 50px; }
+.standalone .reader-heading { padding-block: 24px 18px; min-height: 0; }
+.standalone h1 rt { font-size: .4em; }
+.standalone .reader-title-zh { font-size: 14px; color: #6b7965; }
+.standalone .reader-subtitle { font-size: 17px; }
+.standalone-controls { position: sticky; top: 0; z-index: 3; padding: 12px 0 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.standalone .reader-toolbar { position: static; margin: 0; border: 0; align-items: center; }
+.standalone .reader-switches > button { font-size: 13px; padding: 8px 14px; }
+.reading-mode-link { display: inline-flex; gap: 10px; align-items: center; border-radius: 5px; background: var(--green); color: white; padding: 9px 16px; font-size: 13px; white-space: nowrap; }
+.reading-mode-link:hover { background: #294d3c; }
+.standalone .audio-player { margin: 12px 0 0; flex-wrap: nowrap; }
+.standalone .audio-player audio { min-width: 0; width: auto; flex: 1; }
+.standalone .audio-player label { font-size: 12px; }
+.standalone .audio-player select { font: inherit; color: var(--green); border: 1px solid var(--line); background: #fcfbf5; border-radius: 4px; padding: 5px; }
+.standalone-text { padding-top: 8px; }
+.standalone-text h2 { font: 600 22px/2 var(--serif); color: var(--green); margin: 14px 0 4px; }
+.standalone-text h2 rt { font-size: .48em; }
+.standalone-text #reader-body-heading { padding-top: 0; }
+.standalone-text #reader-body-heading:empty { display: none; }
+.standalone-text .heading-zh { font-size: 14px; color: #65745e; margin: 0 0 12px; }
+.standalone .paragraph-ja { font-size: 21px; line-height: 2.45; }
+.standalone .paragraph-zh { font-size: 15px; color: #6a7663; line-height: 2; }
+.standalone .reader-bottom { font-size: 13px; line-height: 1.8; }
+@media (max-width: 540px) {
+  .standalone-header { gap: 6px; font-size: 11px; }
+  .standalone .reader-heading { gap: 12px; }
+  .standalone .reader-heading > img { width: 76px; height: 105px; }
+  .standalone .reader-switches > button { padding: 7px 9px; font-size: 12px; }
+  .reading-mode-link { padding: 8px 11px; font-size: 12px; }
+  .standalone .paragraph-ja { font-size: 19px; line-height: 2.35; }
+  .standalone .paragraph-zh { font-size: 14px; }
+}

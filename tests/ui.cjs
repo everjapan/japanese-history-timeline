@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {parseHTML}=require('linkedom');
 const root=require('node:path').resolve(__dirname,'..');
-function setup(file,script){
- const {window,document}=parseHTML(fs.readFileSync(root+'/'+file,'utf8'));let hash='';
- const location={pathname:'/japanese-history-timeline/'+file,search:'',get hash(){return hash},set hash(v){hash=v.startsWith('#')?v:'#'+v;window.dispatchEvent(new window.Event('hashchange'));}};
+function setup(file,script,initialHash=""){
+ const {window,document}=parseHTML(fs.readFileSync(root+'/'+file,'utf8'));let hash=initialHash;
+ const location={replace(url){this.href=url;},pathname:'/japanese-history-timeline/'+file,search:'',get hash(){return hash},set hash(v){hash=v.startsWith('#')?v:'#'+v;window.dispatchEvent(new window.Event('hashchange'));}};
  const history={replaceState(s,t,url){hash=url.includes('#')?'#'+url.split('#')[1]:'';}};
  document.querySelectorAll('select').forEach(el=>{let value=el.querySelector('[selected]')?.getAttribute('value')||el.querySelector('option')?.getAttribute('value')||'';Object.defineProperty(el,'value',{get:()=>value,set:v=>{value=String(v);},configurable:true});});
  document.querySelectorAll('audio').forEach(el=>{el.pause=()=>{el.pausedByTest=true;};});
@@ -11,7 +11,7 @@ function setup(file,script){
  window.HTMLElement.prototype.scrollIntoView=()=>{};
  window.HTMLElement.prototype.getBoundingClientRect=()=>({width:1420,height:798.75,left:0,top:0,right:1420,bottom:798.75});
  const notes=new Map();window.localStorage={getItem:key=>notes.get(key)||null,setItem:(key,value)=>notes.set(key,value),removeItem:key=>notes.delete(key)};
- const context=vm.createContext({window,document,location,history,console});vm.runInContext(fs.readFileSync(root+'/data.js','utf8'),context);if(script==='recording.js')vm.runInContext(fs.readFileSync(root+'/annotations.js','utf8'),context);vm.runInContext(fs.readFileSync(root+'/'+script,'utf8'),context);
+ const context=vm.createContext({window,document,location,history,console});vm.runInContext(fs.readFileSync(root+'/data.js','utf8'),context);vm.runInContext(fs.readFileSync(root+'/'+script,'utf8'),context);
  const $=id=>document.getElementById(id),click=el=>el.dispatchEvent(new window.Event('click',{bubbles:true}));
  return {window,document,location,$,click,events:window.HISTORY_EVENTS};
 }
@@ -56,22 +56,22 @@ for(const e of r.events){
  assert.equal(r.$('slide-next').disabled,true);assert.equal(r.$('reader-audio').getAttribute('src'),e.audio);totalSentences+=sentences.length;
  const standalone=parseHTML(fs.readFileSync(root+'/readings/'+e.stem+'.html','utf8')).document;
  assert.equal(standalone.body.dataset.eventId,e.id,'permalink starts with its own article');
- assert.equal(standalone.querySelectorAll('#progress-lines .reading-line:not([hidden])').length,steps.length);
- assert.equal(standalone.querySelector('.sentence-reader'),null);
- pageImages(standalone,'../',e);
+ assert.equal(standalone.querySelector('#video-stage'),null,'daily reading opens as text');
+ assert.equal(standalone.querySelector('#open-recording').getAttribute('href'),'../recording.html#'+e.id);
+ assert.equal(decodeURIComponent(standalone.querySelector('#reader-audio').getAttribute('src')),'../'+e.audio);
+ assert.equal(r.$('back-to-article').getAttribute('href'),'readings/'+e.stem+'.html');
+ const pairs=[...standalone.querySelectorAll('.paragraph-pair')];
+ assert.equal(pairs.length,e.paragraphs.length,e.stem);
+ pairs.forEach((pair,i)=>{const ja=pair.querySelector('.paragraph-ja').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(e.paragraphs[i].ja));assert.equal(pair.querySelector('.paragraph-zh').textContent,e.paragraphs[i].zh);});
+ assert.equal(!!standalone.querySelector('#reader-source-note'),!!(e.sourceNote||e.sourceReferences.length));
+ const idx=r.events.indexOf(e);
+ if(idx>0)assert.equal(r.$('previous-article').getAttribute('href'),'recording.html#'+r.events[idx-1].id);
+ if(idx<r.events.length-1)assert.equal(r.$('next-article').getAttribute('href'),'recording.html#'+r.events[idx+1].id);
  for(const file of e.pages)assert.ok(fs.existsSync(root+'/assets/book-pages/'+String(file).padStart(3,'0')+'.webp'));
 }
 r.click(r.$('recording-zh'));assert.ok(r.$('video-canvas').classList.contains('hide-zh'));assert.ok(!r.$('video-canvas').classList.contains('hide-kana'));r.click(r.$('recording-kana'));assert.ok(r.$('video-canvas').classList.contains('hide-kana'));
 r.location.hash=r.events[0].id;const key=new r.window.Event('keydown',{bubbles:true,cancelable:true});key.key='ArrowDown';r.document.dispatchEvent(key);assert.ok(key.defaultPrevented);assert.ok(r.location.hash.endsWith('/body-heading'));
-r.location.hash=r.events[0].id+'/2';
-r.click(r.$('recording-annotations'));
-const layer=r.$('annotation-layer');layer.getBoundingClientRect=()=>({width:960,height:540,left:100,top:80});
-for(const [type,x] of [['pointerdown',200],['pointermove',300],['pointerup',400]]){const event=new r.window.Event(type,{bubbles:true,cancelable:true});Object.assign(event,{pointerId:1,pointerType:'pen',button:0,isPrimary:true,clientX:x,clientY:180});layer.dispatchEvent(event);}
-assert.equal(r.$('annotation-ink').children.length,1,'recording page supports writing on the actual slide');
-r.click(r.$('annotation-next'));assert.ok(r.location.hash.endsWith('/3'));assert.equal(r.$('annotation-ink').children.length,0);
-r.click(r.$('annotation-previous'));assert.ok(r.location.hash.endsWith('/2'));assert.equal(r.$('annotation-ink').children.length,1,'fullscreen toolbar navigation restores ink');
-r.click(r.$('recording-kana'));r.click(r.$('recording-zh'));assert.equal(r.$('annotation-ink').children.length,1,'language toggles preserve annotations');
-r.click(r.$('recording-annotations'));assert.equal(r.$('annotation-tools').hidden,true);assert.equal(r.$('annotation-ink').children.length,1);
+assert.equal(r.document.querySelector('[id*="annotation"]'),null,'immersive page has no annotation controls or drawing layer');
 for(const x of [m,r]){const ids=[...x.document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(ids.length,new Set(ids).size);}
 console.log(`PASS: catalogue, pagination, chapter/topic filters, search, all ${m.events.length} readers and permalinks, source pages, audio controls, independent language switches and ${totalSentences} aligned sentence rows.`);
 
@@ -86,5 +86,11 @@ assert.ok(r.location.hash.endsWith('/body-heading'));
 keyboard('ArrowRight');assert.ok(r.location.hash.endsWith('/1'));
 assert.deepEqual([...r.$('book-spread').querySelectorAll('img')],spread,'switching focus leaves both images in place');
 r.location.hash=r.events[0].id+'/nonsense';assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'0');
-const permalink=setup('readings/'+m.events[20].stem+'.html','recording.js');assert.equal(permalink.$('recording-event').value,m.events[20].id);pageImages(permalink.document,'../',m.events[20]);
+const permalink=setup('recording.html','recording.js','#'+m.events[20].id);assert.equal(permalink.$('recording-event').value,m.events[20].id);pageImages(permalink.document,'',m.events[20]);
+const daily=setup('readings/'+m.events[20].stem+'.html','reading.js');
+assert.ok(daily.document.body.classList.contains('hide-zh'));assert.equal(daily.$('toggle-zh').getAttribute('aria-pressed'),'false');
+daily.click(daily.$('toggle-kana'));assert.ok(daily.document.body.classList.contains('hide-kana'));assert.ok(daily.document.body.classList.contains('hide-zh'));
+daily.click(daily.$('toggle-zh'));assert.ok(!daily.document.body.classList.contains('hide-zh'));assert.equal(daily.$('toggle-zh').getAttribute('aria-pressed'),'true');
+daily.$('audio-speed').value='1.25';daily.$('audio-speed').dispatchEvent(new daily.window.Event('change'));assert.equal(daily.$('reader-audio').playbackRate,1.25);
+const legacy=setup('readings/'+m.events[20].stem+'.html','reading.js','#'+m.events[20].id+'/1');assert.equal(legacy.location.href,'../recording.html#'+m.events[20].id+'/1');
 console.log('PASS: up/down, first/last boundaries, ignored form keys, fixed book spread, single highlighted bilingual row and direct permalink initialization.');

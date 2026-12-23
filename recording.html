@@ -4,18 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>原书对照 · 逐句朗读 | 日本史年表</title>
+  <title>沉浸式阅读 · 日本史年表</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="recording.css?v=20261223-reading-overlay-polish">
+  <link rel="stylesheet" href="recording.css?v=20261223-immersive-clean">
   <script src="data.js?v=20261205-reading-correction" defer></script>
-  <script src="annotations.js?v=20261205-reading-dialog" defer></script>
-  <script src="recording.js?v=20261223-reading-overlay-polish" defer></script>
+  <script src="recording.js?v=20261223-immersive-clean" defer></script>
 </head>
 <body class="recording-page">
-  <header class="recording-header"><a href="index.html">← 返回阅读页</a><div><h1>原书对照 · 逐句朗读</h1><p>按 ↑ ↓ 跟读，日中对照自动滚动并高亮当前句。</p></div><span class="recording-size">16:9 · 1920 × 1080</span></header>
+  <header class="recording-header"><a id="back-to-article" href="index.html">← 返回日常阅读</a><div><h1>沉浸式阅读 · 原书对照</h1><p>按 ↑ ↓ 跟读，日中对照自动滚动并高亮当前句。</p></div><span class="recording-size">16:9 · 1920 × 1080</span></header>
   <main class="recording-workspace">
-    <div class="recording-controls" aria-label="录屏控制"><div class="recording-selectors"><label>本期内容 <select id="recording-event"></select></label></div><div class="recording-options"><button type="button" id="open-reading-dialog" aria-haspopup="dialog" aria-controls="reading-dialog">原文与音频</button><button type="button" id="recording-kana" aria-pressed="true">假名注音</button><button type="button" id="recording-zh" aria-pressed="true">辅助中文</button><button type="button" id="recording-annotations" aria-pressed="false">手写批注 P</button><button type="button" id="recording-fullscreen" class="recording-fullscreen">进入全屏 ↗</button></div></div>
+    <div class="recording-controls" aria-label="录屏控制"><div class="recording-selectors"><label>本期内容 <select id="recording-event"></select></label></div><div class="recording-options"><button type="button" id="open-reading-dialog" aria-haspopup="dialog" aria-controls="reading-dialog">原文与音频</button><button type="button" id="recording-kana" aria-pressed="true">假名注音</button><button type="button" id="recording-zh" aria-pressed="true">辅助中文</button><button type="button" id="recording-fullscreen" class="recording-fullscreen">进入全屏 ↗</button></div></div>
     <div class="video-stage" id="video-stage" tabindex="0" aria-label="读书视频画面，使用上下方向键切换句子">
       <div class="video-canvas" id="video-canvas">
         <div class="book-reading-layout">
@@ -28,37 +27,10 @@
             <ol class="progress-lines" id="progress-lines" aria-label="日文原文与中文对照"></ol>
           </section>
         </div>
-        <svg id="annotation-layer" class="annotation-layer" viewBox="0 0 1920 1080" aria-label="本页手写批注"><g id="annotation-ink"></g></svg>
-      </div>
-      <div class="annotation-dock" id="annotation-dock" role="group" aria-label="手写批注工具">
-        <button type="button" id="annotation-toggle" aria-pressed="false" aria-expanded="false" aria-controls="annotation-tools" title="手写批注（P）">✎ 批注 <kbd>P</kbd></button>
-        <div class="annotation-tools" id="annotation-tools" hidden>
-          <div class="annotation-tools-row">
-            <div class="annotation-tool-group" role="group" aria-label="笔和橡皮擦">
-              <button type="button" id="annotation-pen" aria-pressed="true" title="画笔（B）">画笔</button>
-              <button type="button" id="annotation-eraser" aria-pressed="false" title="橡皮擦：擦除整笔（E）">橡皮</button>
-            </div>
-            <div class="annotation-colors" role="group" aria-label="画笔颜色">
-              <button type="button" data-ink="#bd463c" style="--ink-color:#bd463c" aria-label="红色" aria-pressed="true"></button>
-              <button type="button" data-ink="#336ca3" style="--ink-color:#336ca3" aria-label="蓝色" aria-pressed="false"></button>
-              <button type="button" data-ink="#397452" style="--ink-color:#397452" aria-label="绿色" aria-pressed="false"></button>
-              <button type="button" data-ink="#293d34" style="--ink-color:#293d34" aria-label="墨色" aria-pressed="false"></button>
-            </div>
-            <label class="annotation-size">粗细 <select id="annotation-size"><option value="3">细</option><option value="5" selected>中</option><option value="9">粗</option></select></label>
-            <div class="annotation-tool-group" role="group" aria-label="修改批注">
-              <button type="button" id="annotation-undo" title="撤销（⌘/Ctrl Z）" disabled>撤销</button>
-              <button type="button" id="annotation-redo" title="重做（⌘/Ctrl Shift Z）" disabled>重做</button>
-              <button type="button" id="annotation-clear" title="清空本页，可以撤销" disabled>清空本页</button>
-            </div>
-            <button type="button" id="annotation-hide" title="隐藏工具栏（H）；再按 H 恢复">隐藏 H</button>
-          </div>
-          <div class="annotation-tools-footer"><span id="annotation-status" role="status" aria-live="polite">批注自动保存在此浏览器</span><div><button type="button" id="annotation-previous" aria-label="上一句">←</button><span id="annotation-page"></span><button type="button" id="annotation-next" aria-label="下一句">→</button></div></div>
-        </div>
       </div>
     </div>
     <div class="recording-navigation"><button type="button" id="slide-previous">↑ 上一句</button><label>跳转 <select id="slide-select"></select></label><span id="slide-status" role="status" aria-live="polite"></span><button type="button" id="slide-next">下一句 ↓</button></div>
-    <p class="recording-help"><kbd>↑</kbd><kbd>↓</kbd> 切换句子 <span>·</span> <kbd>C</kbd> 中文 <span>·</span> <kbd>J</kbd> 假名 <span>·</span> <kbd>F</kbd> 全屏 <span>·</span> <kbd>P</kbd> 批注 <span>·</span> <kbd>B</kbd> 画笔 / <kbd>E</kbd> 橡皮 <span>·</span> <kbd>H</kbd> 隐藏 / 恢复工具栏 <span>·</span> <kbd>Esc</kbd> 退出全屏。</p>
-    <p class="recording-help annotation-help">支持鼠标、触控笔。Apple Pencil 可在 iPad 上书写，或通过「随航」操作 Mac 浏览器。批注逐页保存在当前浏览器，清除浏览器数据后会丢失。</p>
+    <p class="recording-help"><kbd>↑</kbd><kbd>↓</kbd> 切换句子 <span>·</span> <kbd>C</kbd> 中文 <span>·</span> <kbd>J</kbd> 假名 <span>·</span> <kbd>F</kbd> 全屏 <span>·</span> <kbd>Esc</kbd> 退出全屏。</p>
     <nav class="reading-neighbors" aria-label="切换篇目"><a id="previous-article" hidden>← 上一篇</a><a id="next-article" hidden>下一篇 →</a></nav>
     <dialog id="reading-dialog" class="reading-dialog" aria-labelledby="reading-dialog-title">
       <div class="reading-dialog-layout">

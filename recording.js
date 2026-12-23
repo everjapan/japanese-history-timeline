@@ -8,7 +8,6 @@
   const ruby = text => escape(text).replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g, "<ruby>$1<rp>（</rp><rt>$2</rt><rp>）</rp></ruby>");
   let currentEvent, steps = [], currentIndex = 0;
   const readingDialog = $("reading-dialog");
-  const annotations = window.createHistoryAnnotations({ previous: () => move(-1), next: () => move(1) });
 
   function resizeStage() {
     const rect = $("video-stage").getBoundingClientRect();
@@ -56,9 +55,6 @@
     $("slide-status").textContent = `${currentIndex + 1} / ${steps.length}`;
     updateProgress(animate);
     const step = steps[currentIndex];
-    // Body links and annotation IDs keep their original sentence numbers.
-    const annotationId = step.label ? step.key : `line${Number(step.key) - 1}`;
-    annotations.setPage(`spread-progress-v4/${currentEvent.id}/${annotationId}`, plain(step.ja), currentIndex, steps.length);
     document.title = `${currentEvent.titleZh} · ${step.label || `第 ${step.key} 句`} · 日本史年表`;
   }
 
@@ -100,6 +96,7 @@
       });
       showSpread(event.pages);
       $("recording-event").value = event.id;
+      $("back-to-article").href = `${base}readings/${event.stem}.html`;
       $("video-chapter").textContent = event.group;
       $("video-meta").textContent = `${event.kind === "column" ? "文学专栏" : event.year} · 原书 p.${event.pages.join("–")}`;
       $("progress-lines").innerHTML = steps.map((step, index) =>
@@ -118,7 +115,7 @@
       [["previous-article", -1], ["next-article", 1]].forEach(([id, step]) => {
         const neighbor = events[events.indexOf(event) + step];
         $(id).hidden = !neighbor;
-        if (neighbor) $(id).href = `${base}readings/${neighbor.stem}.html`;
+        if (neighbor) $(id).href = `${base}recording.html#${neighbor.id}`;
       });
       $("reading-source-note").hidden = !event.sourceNote;
       $("reading-source-note").open = false;
