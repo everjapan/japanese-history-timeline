@@ -30,7 +30,7 @@
     $("book-spread").replaceChildren(...frames);
   }
 
-  function updateProgress() {
+  function updateProgress(animate = false) {
     const list = $("progress-lines");
     const active = list.children[currentIndex];
     const previous = list.querySelector("[aria-current]");
@@ -39,19 +39,22 @@
     active.setAttribute("aria-current", "step");
     active.classList.add("is-current");
 
-    const progress = $("reading-progress-bar");
-    progress.max = steps.length;
-    progress.value = currentIndex + 1;
     $("video-page").textContent = `${currentIndex + 1} / ${steps.length}`;
-    list.scrollTop = active.offsetTop + (active.offsetHeight - list.clientHeight) / 2;
+    const top = active.offsetTop + (active.offsetHeight - list.clientHeight) / 2;
+    if (typeof list.scrollTo === "function") {
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+      list.scrollTo({ top, behavior: animate && !reduceMotion ? "smooth" : "instant" });
+    } else {
+      list.scrollTop = top;
+    }
   }
 
-  function renderLine() {
+  function renderLine(animate) {
     $("slide-previous").disabled = currentIndex === 0;
     $("slide-next").disabled = currentIndex === steps.length - 1;
     $("slide-select").value = String(currentIndex);
     $("slide-status").textContent = `${currentIndex + 1} / ${steps.length}`;
-    updateProgress();
+    updateProgress(animate);
     const step = steps[currentIndex];
     // Body links and annotation IDs keep their original sentence numbers.
     const annotationId = step.label ? step.key : `line${Number(step.key) - 1}`;
@@ -73,7 +76,8 @@
   function loadFromHash() {
     const [id, line] = location.hash.slice(1).split("/");
     const event = events.find(item => item.id === id) || events.find(item => item.id === document.body.dataset.eventId) || events[0];
-    if (currentEvent !== event) {
+    const eventChanged = currentEvent !== event;
+    if (eventChanged) {
       currentEvent = event;
       renderReadingDialog(event);
       steps = event.secondPageHeading ? [
@@ -123,13 +127,19 @@
     const bodyNumber = /^-?\d+$/.test(line || "") ? Number(line) : null;
     const bodyLength = Number(steps.at(-1).key);
     const requested = bodyNumber === null ? line : String(Math.max(1, Math.min(bodyLength, bodyNumber)));
-    currentIndex = Math.max(0, steps.findIndex(step => step.key === requested));
-    renderLine();
+    const nextIndex = Math.max(0, steps.findIndex(step => step.key === requested));
+    if (!eventChanged && nextIndex === currentIndex) return;
+    const animate = !eventChanged && Math.abs(nextIndex - currentIndex) === 1;
+    currentIndex = nextIndex;
+    renderLine(animate);
   }
 
   function moveTo(index) {
     const next = Math.max(0, Math.min(steps.length - 1, index));
-    if (next !== currentIndex) location.hash = `${currentEvent.id}/${steps[next].key}`;
+    if (next !== currentIndex) {
+      location.hash = `${currentEvent.id}/${steps[next].key}`;
+      loadFromHash();
+    }
   }
   function move(step) { moveTo(currentIndex + step); }
   async function fullscreen() {
@@ -182,5 +192,5 @@
   if ("ResizeObserver" in window) new ResizeObserver(resizeStage).observe($("video-stage"));
   loadFromHash();
   resizeStage();
-  document.fonts?.ready.then(updateProgress);
+  document.fonts?.ready.then(() => updateProgress());
 })();
