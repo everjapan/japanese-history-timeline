@@ -7,34 +7,30 @@
   <title>原书对照 · 逐句朗读 | 日本史年表</title>
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="recording.css?v=20261205-reading-headings">
+  <link rel="stylesheet" href="recording.css?v=20261223-reading-overlay">
   <script src="data.js?v=20261205-reading-correction" defer></script>
   <script src="annotations.js?v=20261205-reading-dialog" defer></script>
-  <script src="recording.js?v=20261205-reading-correction" defer></script>
+  <script src="recording.js?v=20261223-reading-overlay" defer></script>
 </head>
 <body class="recording-page">
-  <header class="recording-header"><a href="index.html">← 返回阅读页</a><div><h1>原书对照 · 逐句朗读</h1><p>按 ↑ ↓ 跟读，右侧进度和底部字幕同步更新。</p></div><span class="recording-size">16:9 · 1920 × 1080</span></header>
+  <header class="recording-header"><a href="index.html">← 返回阅读页</a><div><h1>原书对照 · 逐句朗读</h1><p>按 ↑ ↓ 跟读，右侧日中对照自动滚动并高亮当前句。</p></div><span class="recording-size">16:9 · 1920 × 1080</span></header>
   <main class="recording-workspace">
     <div class="recording-controls" aria-label="录屏控制"><div class="recording-selectors"><label>本期内容 <select id="recording-event"></select></label></div><div class="recording-options"><button type="button" id="open-reading-dialog" aria-haspopup="dialog" aria-controls="reading-dialog">原文与音频</button><button type="button" id="recording-kana" aria-pressed="true">假名注音</button><button type="button" id="recording-zh" aria-pressed="true">辅助中文</button><button type="button" id="recording-annotations" aria-pressed="false">手写批注 P</button><button type="button" id="recording-fullscreen" class="recording-fullscreen">进入全屏 ↗</button></div></div>
     <div class="video-stage" id="video-stage" tabindex="0" aria-label="读书视频画面，使用上下方向键切换句子">
       <div class="video-canvas" id="video-canvas">
-        <div class="video-brand"><span class="video-seal" lang="ja">日</span> EVERJAPAN <span>日本史を読む</span></div>
-        <div class="video-series"><span class="video-source">《萌えて覚える社会の常識 日本史年表》 · PHP研究所</span><span id="video-meta">原书 p.12–13</span><span id="video-chapter"></span></div>
         <div class="book-reading-layout">
           <section class="book-source" id="book-spread" aria-label="原书书页">
             <div class="book-page-frame"><img src="assets/book-pages/012.webp" alt="原书第 12 页" draggable="false"></div>
             <div class="book-page-frame"><img src="assets/book-pages/013.webp" alt="原书第 13 页" draggable="false"></div>
           </section>
           <section class="reading-progress" aria-labelledby="reading-progress-label">
+            <div class="video-series"><span id="video-meta">原书 p.12–13</span><span id="video-chapter"></span></div>
             <div class="progress-header">
               <span id="reading-progress-label">阅读进度</span>
               <span id="video-page"></span>
             </div>
             <progress id="reading-progress-bar" value="1" max="1" aria-label="阅读进度"></progress>
-            <ol class="progress-lines" id="progress-lines" lang="ja" aria-label="日文原文"></ol>
-          </section>
-          <section class="sentence-reader" aria-label="逐句字幕">
-            <div id="video-sentences" class="video-sentences" role="list" aria-live="polite" aria-atomic="true" aria-label="日文原文与中文对照"></div>
+            <ol class="progress-lines" id="progress-lines" aria-label="日文原文与中文对照"></ol>
           </section>
         </div>
         <svg id="annotation-layer" class="annotation-layer" viewBox="0 0 1920 1080" aria-label="本页手写批注"><g id="annotation-ink"></g></svg>

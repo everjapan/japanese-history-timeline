@@ -35,7 +35,9 @@
     const active = list.children[currentIndex];
     const previous = list.querySelector("[aria-current]");
     previous?.removeAttribute("aria-current");
+    previous?.classList.remove("is-current");
     active.setAttribute("aria-current", "step");
+    active.classList.add("is-current");
 
     const progress = $("reading-progress-bar");
     progress.max = steps.length;
@@ -45,12 +47,6 @@
   }
 
   function renderLine() {
-    const rows = [...$("video-sentences").querySelectorAll(".reading-line")];
-    rows.forEach((row, index) => {
-      row.classList.toggle("is-current", index === currentIndex);
-      row.hidden = index !== currentIndex;
-      row.setAttribute("aria-current", String(index === currentIndex));
-    });
     $("slide-previous").disabled = currentIndex === 0;
     $("slide-next").disabled = currentIndex === steps.length - 1;
     $("slide-select").value = String(currentIndex);
@@ -102,11 +98,8 @@
       $("recording-event").value = event.id;
       $("video-chapter").textContent = event.group;
       $("video-meta").textContent = `${event.kind === "column" ? "文学专栏" : event.year} · 原书 p.${event.pages.join("–")}`;
-      $("video-sentences").innerHTML = steps.map((step, index) =>
-        `<div class="reading-line" role="listitem" data-line="${index}" hidden><p class="line-ja" lang="ja">${ruby(step.ja)}</p><p class="line-zh translation">${escape(step.zh)}</p></div>`
-      ).join("");
-      $("progress-lines").innerHTML = steps.map(step =>
-        `<li>${escape(plain(step.ja))}</li>`
+      $("progress-lines").innerHTML = steps.map((step, index) =>
+        `<li class="reading-line" data-line="${index}"><p class="line-ja" lang="ja">${ruby(step.ja)}</p><p class="line-zh translation" lang="zh-CN">${escape(step.zh)}</p></li>`
       ).join("");
       $("slide-select").innerHTML = steps.map((step, index) => {
         const text = plain(step.ja);
@@ -164,6 +157,7 @@
     $(id).addEventListener("click", () => {
       const hidden = $("video-canvas").classList.toggle(className);
       $(id).setAttribute("aria-pressed", String(!hidden));
+      updateProgress();
     });
   });
   $("recording-fullscreen").addEventListener("click", fullscreen);

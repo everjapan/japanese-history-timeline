@@ -36,7 +36,7 @@ const pageImages=(doc,base,e)=>assert.deepEqual(
 const strip=t=>t.replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,'$1');
 for(const e of r.events){
  r.location.hash=e.id;
- const sentences=e.paragraphs.flatMap(p=>p.sentences),rows=[...r.$('video-sentences').querySelectorAll('.reading-line')];
+ const sentences=e.paragraphs.flatMap(p=>p.sentences),rows=[...r.$('progress-lines').querySelectorAll('.reading-line')];
  const headings=e.pages.length===2
   ? [{key:'second-page-heading',ja:e.secondPageHeading,zh:e.secondPageHeadingZh}]
   : [{key:'title',ja:e.title,zh:e.titleZh},...(e.subtitle?[{key:'subtitle',ja:e.subtitle,zh:e.subtitleZh}]:[])];
@@ -47,16 +47,17 @@ for(const e of r.events){
   ...p.sentences.map(sentence=>({...sentence,key:String(++bodyLine)})),
  ])];
  assert.equal(rows.length,steps.length,e.stem);
- assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0');
+ assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'0');
  assert.equal(r.$('video-chapter').textContent,e.group);
  pageImages(r.document,'',e);
  assert.equal(r.$('slide-select').querySelectorAll('option').length,steps.length);
  rows.forEach((row,i)=>{const ja=row.querySelector('.line-ja').cloneNode(true);ja.querySelectorAll('rt,rp').forEach(x=>x.remove());assert.equal(ja.textContent,strip(steps[i].ja));assert.equal(row.querySelector('.line-zh').textContent,steps[i].zh);});
- steps.forEach((step,i)=>{r.location.hash=e.id+'/'+step.key;assert.equal(r.$('video-sentences').querySelectorAll('.reading-line:not([hidden])').length,1);assert.equal(r.$('video-sentences').querySelector('.reading-line:not([hidden])').dataset.line,String(i));});
+ steps.forEach((step,i)=>{r.location.hash=e.id+'/'+step.key;assert.equal(r.$('progress-lines').querySelectorAll('.reading-line:not([hidden])').length,steps.length);assert.equal(r.$('progress-lines').querySelectorAll('[aria-current=step]').length,1);assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,String(i));});
  assert.equal(r.$('slide-next').disabled,true);assert.equal(r.$('reader-audio').getAttribute('src'),e.audio);totalSentences+=sentences.length;
  const standalone=parseHTML(fs.readFileSync(root+'/readings/'+e.stem+'.html','utf8')).document;
  assert.equal(standalone.body.dataset.eventId,e.id,'permalink starts with its own article');
- assert.equal(standalone.querySelectorAll('.reading-line').length,steps.length);
+ assert.equal(standalone.querySelectorAll('#progress-lines .reading-line:not([hidden])').length,steps.length);
+ assert.equal(standalone.querySelector('.sentence-reader'),null);
  pageImages(standalone,'../',e);
  for(const file of e.pages)assert.ok(fs.existsSync(root+'/assets/book-pages/'+String(file).padStart(3,'0')+'.webp'));
 }
@@ -76,14 +77,14 @@ console.log(`PASS: catalogue, pagination, chapter/topic filters, search, all ${m
 
 const keyboard=(key,target=r.document)=>{const e=new r.window.Event('keydown',{bubbles:true,cancelable:true});e.key=key;target.dispatchEvent(e);return e;};
 r.location.hash=r.events[0].id;
-keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','first-line boundary');
+keyboard('ArrowUp');assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'0','first-line boundary');
 keyboard('End');assert.equal(r.$('slide-next').disabled,true);const lastHash=r.location.hash;keyboard('ArrowDown');assert.equal(r.location.hash,lastHash,'last-line boundary');
-keyboard('Home');keyboard('ArrowDown',r.$('recording-event'));assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0','native form keys do not move the reading');
-keyboard('ArrowDown');keyboard('ArrowDown');keyboard('ArrowUp');assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'1');
+keyboard('Home');keyboard('ArrowDown',r.$('recording-event'));assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'0','native form keys do not move the reading');
+keyboard('ArrowDown');keyboard('ArrowDown');keyboard('ArrowUp');assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'1');
 const spread=[...r.$('book-spread').querySelectorAll('img')];
 assert.ok(r.location.hash.endsWith('/body-heading'));
 keyboard('ArrowRight');assert.ok(r.location.hash.endsWith('/1'));
-assert.deepEqual([...r.$('book-spread').querySelectorAll('img')],spread,'switching subtitles leaves both images in place');
-r.location.hash=r.events[0].id+'/nonsense';assert.equal(r.$('video-sentences').querySelector('.is-current').dataset.line,'0');
+assert.deepEqual([...r.$('book-spread').querySelectorAll('img')],spread,'switching focus leaves both images in place');
+r.location.hash=r.events[0].id+'/nonsense';assert.equal(r.$('progress-lines').querySelector('.is-current').dataset.line,'0');
 const permalink=setup('readings/'+m.events[20].stem+'.html','recording.js');assert.equal(permalink.$('recording-event').value,m.events[20].id);pageImages(permalink.document,'../',m.events[20]);
-console.log('PASS: up/down, first/last boundaries, ignored form keys, fixed book spread, single visible subtitle and direct permalink initialization.');
+console.log('PASS: up/down, first/last boundaries, ignored form keys, fixed book spread, single highlighted bilingual row and direct permalink initialization.');

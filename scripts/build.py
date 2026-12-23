@@ -55,8 +55,9 @@ def standalone(e,prev,next):
  for paragraph in e['paragraphs']:
   if paragraph['heading']:sentences.append({'ja':paragraph['heading'],'zh':paragraph['headingZh']})
   sentences.extend(paragraph['sentences'])
- lines=''.join(f'<div class="reading-line" role="listitem"{"" if index==0 else " hidden"}><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation">{esc(sentence["zh"])}</p></div>' for index,sentence in enumerate(sentences))
- template=template.replace('aria-label="日文原文与中文对照"></div>',f'aria-label="日文原文与中文对照">{lines}</div>')
+ current_attr=' aria-current="step"'
+ lines=''.join(f'<li class="reading-line{" is-current" if index==0 else ""}" data-line="{index}"{current_attr if index==0 else ""}><p class="line-ja" lang="ja">{ruby(sentence["ja"])}</p><p class="line-zh translation" lang="zh-CN">{esc(sentence["zh"])}</p></li>' for index,sentence in enumerate(sentences))
+ template=template.replace('aria-label="日文原文与中文对照"></ol>',f'aria-label="日文原文与中文对照">{lines}</ol>')
  template=template.replace('../audio/012-邪馬台国.mp3','../'+esc(e['audio']))
  template=template.replace('../translations/012-邪馬台国.md','../translations/'+esc(e['stem'])+'.md')
  return template
